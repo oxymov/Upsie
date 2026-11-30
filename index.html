@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cathy AI — IA industrielle collaborative, locale & Open Weight</title>
+  <meta
+    name="description"
+    content="Projet collaboratif à but non lucratif pour développer des modèles d'IA sur les données industrielles. Testez et hébergez Cathy-AMDEC-12B-v1 gratuitement chez vous, sans collecte de données."
+  />
+  <link rel="icon" type="image/png" href="assets/logo-tight.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#accueil" class="brand" aria-label="Cathy AI Accueil">
+        <img
+          src="assets/logo-tight.png"
+          alt="Logo pixel chien Cathy AI"
+          class="brand__logo pixel-art"
+          width="36"
+          height="36"
+        />
+        <span>Upsie AI</span>
+        <span class="brand__tag">OPEN WEIGHT</span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#modele">Modèle</a></li>
+          <li><a href="#guide">Guide</a></li>
+          <li><a href="#contribuer">Contribuer</a></li>
+          <li><a href="#actualites">Projets &amp; Updates</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#guide" class="btn btn--primary btn--sm">Tester Cathy</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="2" />
+            <rect x="2" y="7" width="12" height="2" />
+            <rect x="2" y="11" width="12" height="2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <ul class="mobile-menu__links">
+        <li><a href="#modele">Cathy-AMDEC-12B-v1</a></li>
+        <li><a href="#guide">Guide Hugging Face</a></li>
+        <li><a href="#contribuer">Contribuer des données</a></li>
+        <li><a href="#actualites">Projets &amp; Updates</a></li>
+        <li><a href="#faq">FAQ — Open Weight vs Open Source</a></li>
+      </ul>
+      <a href="#guide" class="btn btn--primary" style="width: 100%;">Installer gratuitement</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <rect x="3" y="3" width="2" height="3" />
+              <rect x="6" y="1" width="2" height="3" />
+              <rect x="9" y="1" width="2" height="3" />
+              <rect x="12" y="3" width="2" height="3" />
+              <rect x="5" y="7" width="7" height="5" />
+              <rect x="4" y="9" width="9" height="4" />
+              <rect x="6" y="13" width="5" height="2" />
+            </svg>
+            IA COLLABORATIVE • BUT NON LUCRATIF
+          </div>
+
+          <h1 class="hero__title">
+            L'IA industrielle, <span class="hero__title-accent">fidèle à vos données</span> et gratuite pour tous.
+          </h1>
+
+          <p class="hero__subtitle">
+            Découvrez nos modèles dédiés aux ressources de données industrielles, testez-les et
+            hébergez-les gratuitement chez vous. <strong>Nous ne collectons rien</strong> : vos
+            conversations restent sur votre machine. Participez en partageant vos bases pour
+            construire un modèle entraîné à vos besoins — vos données ne sont ni publiques ni
+            divulguées.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#modele" class="btn btn--primary">Découvrir Cathy-AMDEC-12B-v1</a>
+            <a href="#contribuer" class="btn btn--secondary">Contribuer au projet</a>
+          </div>
+
+          <div class="hero__pillars" aria-label="Engagements clés">
+            <div class="pillar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="4" y="7" width="8" height="7" fill="#1D1E2C" />
+                <rect x="5" y="3" width="2" height="4" fill="#F28482" />
+                <rect x="9" y="3" width="2" height="4" fill="#F28482" />
+                <rect x="5" y="2" width="6" height="2" fill="#F28482" />
+                <rect x="7" y="9" width="2" height="3" fill="#FFFFFF" />
+              </svg>
+              <span>Vos échanges restent chez vous</span>
+            </div>
+
+            <div class="pillar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="12" height="3" fill="#1D1E2C" />
+                <rect x="2" y="7" width="12" height="3" fill="#F28482" />
+                <rect x="2" y="11" width="12" height="3" fill="#1D1E2C" />
+                <rect x="11" y="4" width="2" height="1" fill="#FFFFFF" />
+                <rect x="11" y="8" width="2" height="1" fill="#FFFFFF" />
+                <rect x="11" y="12" width="2" height="1" fill="#FFFFFF" />
+              </svg>
+              <span>Données d'entraînement privées</span>
+            </div>
+
+            <div class="pillar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="4" height="3" fill="#F28482" />
+                <rect x="9" y="4" width="4" height="3" fill="#F28482" />
+                <rect x="2" y="6" width="12" height="3" fill="#F28482" />
+                <rect x="4" y="9" width="8" height="2" fill="#1D1E2C" />
+                <rect x="6" y="11" width="4" height="2" fill="#1D1E2C" />
+                <rect x="7" y="13" width="2" height="1" fill="#1D1E2C" />
+              </svg>
+              <span>100 % gratuit &amp; non lucratif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-card" aria-label="Aperçu du modèle Cathy-AMDEC-12B-v1 en local">
+            <div class="hero-card__bar">
+              <div class="hero-card__dots" aria-hidden="true">
+                <span class="pixel-dot pixel-dot--coral"></span>
+                <span class="pixel-dot"></span>
+                <span class="pixel-dot"></span>
+              </div>
+              <span class="hero-card__status">LOCAL • HORS-LIGNE • 0 OCTET ENVOYÉ</span>
+            </div>
+
+            <div class="hero-card__top">
+              <div class="mascot-frame">
+                <img
+                  src="assets/logo-tight.png"
+                  alt="Mascotte chien Cathy AI en pixel art"
+                  class="pixel-art"
+                  width="64"
+                  height="64"
+                />
+              </div>
+              <div class="hero-card__meta">
+                <h2>Cathy-AMDEC-12B-v1</h2>
+                <p>
+                  Votre chien de garde industriel : un modèle Open Weight 12B entraîné pour l'analyse
+                  AMDEC, disponible en 16 bits et Q4 sur Hugging Face.
+                </p>
+              </div>
+            </div>
+
+            <div class="hero-card__demo">
+              <div class="demo-prompt">
+                <span class="demo-label">EXEMPLE DE QUESTION LOCALE</span>
+                <span id="demo-prompt-text"></span>
+              </div>
+
+              <div class="demo-output" id="demo-output" aria-live="polite"></div>
+
+              <div class="demo-controls">
+                <div class="demo-pills" role="group" aria-label="Choisir un exemple AMDEC">
+                  <button type="button" class="demo-chip is-active" data-demo="pompe">
+                    Pompe hydraulique
+                  </button>
+                  <button type="button" class="demo-chip" data-demo="soudure">
+                    Soudure robotisée
+                  </button>
+                  <button type="button" class="demo-chip" data-demo="capteur">
+                    Capteur four
+                  </button>
+                </div>
+                <span class="demo-privacy-note">Aperçu simulé</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pixel-ribbon" aria-hidden="true">
+      <div class="pixel-ribbon__track">
+        <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-c"></span>
+        <span class="px-s"></span><span class="px-w"></span><span class="px-w"></span><span class="px-c"></span>
+        <span class="px-i"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
+        <span class="px-c"></span><span class="px-i"></span><span class="px-i"></span><span class="px-c"></span>
+        <span class="px-w"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
+        <span class="px-i"></span><span class="px-c"></span><span class="px-s"></span><span class="px-w"></span>
+        <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-w"></span>
+        <span class="px-s"></span><span class="px-c"></span><span class="px-i"></span><span class="px-i"></span>
+      </div>
+    </div>
+
+    <section class="section section--surface" id="modele">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">MODÈLE DISPONIBLE • HUGGING FACE</div>
+          <h2 class="section-title">Cathy-AMDEC-12B-v1 : quel PC faut-il pour la lancer ?</h2>
+          <p class="section-lead">
+            Un modèle 12 milliards de paramètres conçu pour les analyses AMDEC et les données
+            industrielles. Choisissez simplement le format adapté à votre ordinateur :
+            <strong>Q4</strong> pour un PC ou Mac courant, ou <strong>16 bits</strong> pour un
+            serveur dédié.
+          </p>
+        </div>
+
+        <div class="model-grid">
+          <div class="card">
+            <div class="model-head">
+              <div>
+                <h3 class="model-name">Cathy-AMDEC-12B-v1</h3>
+                <div class="model-badges">
+                  <span class="badge badge--coral">12B paramètres</span>
+                  <span class="badge badge--ink">Open Weight</span>
+                  <span class="badge">Hébergement gratuit</span>
+                </div>
+              </div>
+              <a
+                href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
+                data-hf-link
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary btn--sm"
+              >
+                Voir sur Hugging Face ↗
+              </a>
+            </div>
+
+            <div class="format-switch" role="group" aria-label="Comparer les formats Q4 et 16 bits">
+              <button type="button" class="format-btn is-active" data-format="q4" aria-pressed="true">
+                <div class="format-btn__title">
+                  <span>Version Q4 (4 bits)</span>
+                  <span class="format-btn__pill">POUR TOUS</span>
+                </div>
+                <div class="format-btn__sub">Léger, rapide, format GGUF (~7,5 Go)</div>
+              </button>
+
+              <button type="button" class="format-btn" data-format="fp16" aria-pressed="false">
+                <div class="format-btn__title">
+                  <span>Version 16 bits</span>
+                  <span class="format-btn__pill">SERVEUR</span>
+                </div>
+                <div class="format-btn__sub">Précision maximale BF16 / FP16 (~24,5 Go)</div>
+              </button>
+            </div>
+
+            <div class="specs-grid">
+              <div class="spec-box">
+                <span class="spec-box__label">Taille du fichier</span>
+                <span class="spec-box__value" id="spec-size">~7,5 Go</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">Carte graphique (VRAM)</span>
+                <span class="spec-box__value" id="spec-vram">8 à 12 Go VRAM (GPU)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">Mémoire RAM / Mac</span>
+                <span class="spec-box__value" id="spec-ram">16 Go RAM (Mac / CPU)</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-box__label">Usage conseillé</span>
+                <span class="spec-box__value" id="spec-usage">Idéal pour PC &amp; Mac courants</span>
+              </div>
+            </div>
+
+            <p class="spec-note" id="spec-note"></p>
+          </div>
+
+          <div class="card card--soft">
+            <h3 class="checker-title">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="12" height="9" fill="#1D1E2C" />
+                <rect x="4" y="4" width="8" height="5" fill="#F28482" />
+                <rect x="6" y="11" width="4" height="2" fill="#1D1E2C" />
+                <rect x="4" y="13" width="8" height="1" fill="#1D1E2C" />
+              </svg>
+              Mon PC peut-il faire tourner Cathy ?
+            </h3>
+            <p class="checker-desc">
+              Indiquez votre matériel en deux clics pour savoir quelle version télécharger.
+            </p>
+
+            <div class="checker-group">
+              <span class="checker-label">1. Type d'ordinateur</span>
+              <div class="checker-options">
+                <button type="button" class="checker-opt is-active" data-machine="gpu">
+                  PC + GPU NVIDIA
+                </button>
+                <button type="button" class="checker-opt" data-machine="mac">
+                  Mac (M1–M4)
+                </button>
+                <button type="button" class="checker-opt" data-machine="cpu">
+                  PC sans GPU
+                </button>
+              </div>
+            </div>
+
+            <div class="checker-group">
+              <span class="checker-label">2. Mémoire disponible (VRAM ou RAM)</span>
+              <div class="checker-options">
+                <button type="button" class="checker-opt" data-memory="8">8 Go</button>
+                <button type="button" class="checker-opt is-active" data-memory="16">
+                  12 – 24 Go
+                </button>
+                <button type="button" class="checker-opt" data-memory="32">32 Go +</button>
+              </div>
+            </div>
+
+            <div class="checker-result" aria-live="polite">
+              <span class="checker-result__badge" id="checker-badge">Q4 OPTIMAL &amp; FLUIDE</span>
+              <p class="checker-result__headline" id="checker-headline"></p>
+              <p class="checker-result__text" id="checker-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="guide">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">GUIDE DE DÉMARRAGE RAPIDE</div>
+          <h2 class="section-title">Récupérer et utiliser Cathy depuis Hugging Face</h2>
+          <p class="section-lead">
+            En quelques minutes, le modèle tourne directement sur votre ordinateur. Une fois
+            téléchargé, vous pouvez même couper le Wi-Fi : tout reste chez vous.
+          </p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="Choisir votre méthode d'installation">
+          <button
+            type="button"
+            class="guide-tab is-active"
+            role="tab"
+            aria-selected="true"
+            data-guide-tab="simple"
+          >
+            Pour tous — Sans code (LM Studio / Ollama)
+          </button>
+          <button
+            type="button"
+            class="guide-tab"
+            role="tab"
+            aria-selected="false"
+            data-guide-tab="dev"
+          >
+            Développeurs &amp; Serveurs (Python / 16 bits)
+          </button>
+        </div>
+
+        <div class="guide-panel is-active" data-guide-panel="simple">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-card__num">01</div>
+              <h3>Installez un lecteur local</h3>
+              <p>
+                Téléchargez gratuitement <strong>LM Studio</strong> (avec interface visuelle très
+                simple) ou <strong>Ollama</strong> (en une seule ligne de commande), disponibles sur
+                Windows, macOS et Linux.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num">02</div>
+              <h3>Cherchez Cathy sur Hugging Face</h3>
+              <p>
+                Dans la barre de recherche de LM Studio, tapez
+                <strong>Cathy-AMDEC-12B-v1</strong> puis choisissez la variante
+                <strong>Q4_K_M</strong> (~7,5 Go) adaptée à la majorité des PC et Mac.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num">03</div>
+              <h3>Discutez 100 % en privé</h3>
+              <p>
+                Cliquez sur <em>Charger le modèle</em> et posez vos questions AMDEC. Aucune donnée
+                n'est collectée ni envoyée sur Internet : vos conversations restent locales.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="code-block__lang">OLLAMA • LANCER EN 1 COMMANDE (VERSION Q4)</span>
+              <button type="button" class="copy-btn" data-copy-target="code-ollama">Copier</button>
+            </div>
+            <pre><code id="code-ollama"><span class="code-comment"># 1. Installez Ollama sur ollama.com puis lancez directement depuis Hugging Face :</span>
+ollama run <span class="code-accent">hf.co/cathy-ai/Cathy-AMDEC-12B-v1-GGUF:Q4_K_M</span></code></pre>
+          </div>
+        </div>
+
+        <div class="guide-panel" data-guide-panel="dev">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-card__num">01</div>
+              <h3>Installez Hugging Face Hub</h3>
+              <p>
+                Installez <code>huggingface_hub</code> et <code>transformers</code> dans votre
+                environnement Python (ou utilisez <code>llama.cpp</code> / <code>vLLM</code> pour
+                servir une API interne).
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num">02</div>
+              <h3>Téléchargez les poids</h3>
+              <p>
+                Récupérez les fichiers 16 bits complets ou la version quantifiée Q4 GGUF depuis le
+                dépôt Hugging Face en toute transparence.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__num">03</div>
+              <h3>Hébergez sur votre serveur</h3>
+              <p>
+                Déployez Cathy gratuitement sur votre infrastructure interne ou en air-gap pour vos
+                équipes qualité, fiabilité et production.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="code-block__lang">PYTHON • CHARGER CATHY-AMDEC-12B-V1 (16 BITS)</span>
+              <button type="button" class="copy-btn" data-copy-target="code-python">Copier</button>
+            </div>
+            <pre><code id="code-python"><span class="code-comment"># pip install torch transformers accelerate</span>
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+model_id = <span class="code-accent">"cathy-ai/Cathy-AMDEC-12B-v1"</span>
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(
+    model_id,
+    torch_dtype=torch.bfloat16,
+    device_map="auto"
+)</code></pre>
+          </div>
+        </div>
+
+        <div class="hf-callout">
+          <div class="hf-callout__text">
+            <strong>Prêt à récupérer Cathy-AMDEC-12B-v1 ?</strong>
+            <span>Téléchargez les poids 16 bits ou Q4 gratuitement directement sur Hugging Face.</span>
+          </div>
+          <a
+            href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
+                data-hf-link
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--dark-coral"
+          >
+            Ouvrir sur Hugging Face ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contribuer">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">MODÈLE COLLABORATIF • ZÉRO COLLECTE</div>
+          <h2 class="section-title">Entraînez l'IA à vos besoins, en gardant vos données privées</h2>
+          <p class="section-lead">
+            Notre projet est à but non lucratif. Chacun — technicien, ingénieur, PME, étudiant ou
+            passionné — peut participer en mettant à disposition des bases de données industrielles
+            pour faire progresser nos modèles.
+          </p>
+        </div>
+
+        <div class="collab-grid">
+          <div class="promise-list">
+            <div class="promise-item">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="6" width="12" height="8" fill="#1D1E2C" />
+                  <rect x="4" y="3" width="8" height="3" fill="#F28482" />
+                  <rect x="6" y="1" width="4" height="2" fill="#F28482" />
+                  <rect x="7" y="9" width="2" height="5" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div>
+                <h3>Vos conversations restent chez vous</h3>
+                <p>
+                  Nous ne collectons aucune donnée d'utilisation. En hébergeant le modèle sur votre
+                  PC ou votre serveur interne, rien ne quitte votre environnement.
+                </p>
+              </div>
+            </div>
+
+            <div class="promise-item">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+                  <rect x="3" y="2" width="10" height="12" fill="#1D1E2C" />
+                  <rect x="5" y="4" width="6" height="2" fill="#F28482" />
+                  <rect x="5" y="7" width="6" height="2" fill="#FFFFFF" />
+                  <rect x="5" y="10" width="4" height="2" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <div>
+                <h3>Vos bases contribuées ne sont jamais divulguées</h3>
+                <p>
+                  Les ressources industrielles que vous choisissez de partager servent uniquement à
+                  l'entraînement et à l'amélioration de nos domaines. Elles ne sont ni publiques ni
+                  redistribuées.
+                </p>
+              </div>
+            </div>
+
+            <div class="promise-item">
+              <div class="promise-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+                  <rect x="3" y="3" width="2" height="3" fill="#1D1E2C" />
+                  <rect x="6" y="1" width="2" height="3" fill="#F28482" />
+                  <rect x="9" y="1" width="2" height="3" fill="#F28482" />
+                  <rect x="12" y="3" width="2" height="3" fill="#1D1E2C" />
+                  <rect x="5" y="7" width="7" height="5" fill="#F28482" />
+                  <rect x="4" y="9" width="9" height="4" fill="#F28482" />
+                  <rect x="6" y="13" width="5" height="2" fill="#1D1E2C" />
+                </svg>
+              </div>
+              <div>
+                <h3>Une meute ouverte et à but non lucratif</h3>
+                <p>
+                  Plus la communauté partage des cas réels (grilles AMDEC, retours d'expérience,
+                  procédures), plus les modèles Open Weight publiés gratuitement deviennent précis
+                  pour tous.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin: 0 0 6px; font-size: 1.2rem;">Participer ou proposer des données</h3>
+            <p style="margin: 0 0 20px; font-size: 0.9rem; color: var(--ink-muted);">
+              Vous avez des bases industrielles ou un besoin métier spécifique ? Préparez votre
+              prise de contact ci-dessous.
+            </p>
+
+            <form id="contribute-form">
+              <div class="form-row">
+                <label for="contrib-name" class="form-label">Votre nom ou organisation (optionnel)</label>
+                <input
+                  id="contrib-name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Ex. Atelier Méca Sud, Alex (ingénieur qualité)..."
+                />
+              </div>
+
+              <div class="form-row">
+                <label for="contrib-domain" class="form-label">Domaine industriel concerné</label>
+                <select id="contrib-domain" class="form-select">
+                  <option value="AMDEC (Produit / Procédé / Moyen)">AMDEC (Produit / Procédé / Moyen)</option>
+                  <option value="Maintenance & Fiabilité">Maintenance &amp; Fiabilité</option>
+                  <option value="Qualité & Résolution de problèmes (8D)">Qualité &amp; Résolution de problèmes (8D)</option>
+                  <option value="Sécurité procédés & Production">Sécurité procédés &amp; Production</option>
+                  <option value="Autre domaine industriel">Autre domaine industriel</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="contrib-details" class="form-label">Type de données ou besoin</label>
+                <textarea
+                  id="contrib-details"
+                  class="form-textarea"
+                  placeholder="Ex. Grilles AMDEC anonymisées (Excel/CSV), retour d'expérience, ou proposition d'un nouveau modèle..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="width: 100%;">
+                Préparer mon message de contribution
+              </button>
+
+              <p class="form-hint">
+                Ce formulaire ne collecte ni n'envoie rien en arrière-plan : il prépare simplement
+                un message prêt à envoyer ou à copier.
+              </p>
+
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="actualites">
+      <div class="container">
+        <div class="updates-bar">
+          <div class="section-header">
+            <div class="eyebrow">JOURNAL &amp; FEUILLE DE ROUTE</div>
+            <h2 class="section-title">Mises à jour &amp; autres projets</h2>
+            <p class="section-lead">
+              Suivez l'évolution de <strong>Cathy-AMDEC</strong> ainsi que les autres initiatives
+              collaboratives et outils industriels ouverts à venir.
+            </p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filtrer les actualités et projets">
+            <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
+            <button type="button" class="filter-btn" data-filter="cathy">Cathy-AMDEC</button>
+            <button type="button" class="filter-btn" data-filter="update">Mises à jour</button>
+            <button type="button" class="filter-btn" data-filter="projet">Autres projets</button>
+          </div>
+        </div>
+
+        <div class="updates-grid" id="updates-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">QUESTIONS FRÉQUENTES</div>
+          <h2 class="section-title">Tout comprendre en 2 minutes</h2>
+          <p class="section-lead">
+            Des réponses claires et sans jargon sur le fonctionnement du projet, vos données et la
+            différence entre <strong>Open Weight</strong> et <strong>Open Source</strong>.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <!-- Question 1 (ouverte par défaut) : Open Weight vs Open Source -->
+          <div class="faq-item is-open">
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded="true"
+            >
+              <span>Quelle est la différence entre Open Weight et Open Source ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                C'est une distinction essentielle pour protéger les personnes et entreprises qui
+                contribuent à notre projet :
+              </p>
+              <p>
+                <strong>Open Weight (notre choix) :</strong> les <em>poids</em> du modèle entraîné
+                sont publiés librement sur Hugging Face. Tout le monde peut télécharger, tester et
+                héberger le modèle gratuitement chez soi. En revanche, <strong>les données
+                d'entraînement ne sont ni publiques ni divulguées</strong>. Cela garantit la
+                confidentialité des bases industrielles confiées par la communauté.
+              </p>
+              <p>
+                <strong>Open Source (au sens strict en IA) :</strong> en plus des poids du modèle,
+                l'intégralité du code d'entraînement et <em>tous les jeux de données bruts</em> sont
+                rendus publics. C'est impossible si l'on veut protéger des données industrielles
+                sensibles.
+              </p>
+
+              <div class="compare-wrap">
+                <table class="compare-table">
+                  <thead>
+                    <tr>
+                      <th>Critère</th>
+                      <th class="is-highlight">Open Weight (Cathy AI)</th>
+                      <th>Open Source complet</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Poids du modèle téléchargeables gratuitement</td>
+                      <td class="col-ow">Oui (Hugging Face)</td>
+                      <td>Oui</td>
+                    </tr>
+                    <tr>
+                      <td>Utilisation &amp; hébergement 100 % local</td>
+                      <td class="col-ow">Oui, libre et privé</td>
+                      <td>Oui</td>
+                    </tr>
+                    <tr>
+                      <td>Données d'entraînement rendues publiques</td>
+                      <td class="col-ow">Non — restent privées</td>
+                      <td>Oui, publiées</td>
+                    </tr>
+                    <tr>
+                      <td>Protection des contributeurs industriels</td>
+                      <td class="col-ow">Maximale</td>
+                      <td>Limitée</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Collectez-vous mes conversations quand j'utilise Cathy ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                <strong>Non, jamais.</strong> Vous téléchargez le modèle et vous le faites tourner
+                directement sur votre ordinateur ou votre serveur interne. Aucune télémétrie, aucun
+                compte requis, aucune donnée envoyée vers nos serveurs. Vos conversations restent
+                entièrement chez vous, même hors connexion.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Que deviennent les bases de données que je partage pour contribuer ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                Les données que vous choisissez volontairement de mettre à disposition sont
+                utilisées exclusivement pour entraîner et améliorer nos modèles sur vos domaines
+                industriels. Elles ne sont <strong>jamais publiées, vendues ni divulguées</strong>.
+                Seul le modèle entraîné (Open Weight) est mis à disposition de la communauté.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Dois-je télécharger la version Q4 ou la version 16 bits ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                Si vous utilisez un PC ou un Mac classique, choisissez la <strong>version Q4</strong>
+                (~7,5 Go) : elle demande beaucoup moins de mémoire (8 à 12 Go de VRAM GPU, ou 16 Go
+                de RAM sur Mac / CPU) tout en conservant une excellente qualité sur les analyses
+                AMDEC. La <strong>version 16 bits</strong> (~24,5 Go) s'adresse aux serveurs ou
+                postes disposant de 32 Go+ de mémoire vidéo / unifiée.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Pourquoi ce projet est-il à but non lucratif ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                Parce que les outils d'IA industrielle ne devraient pas être réservés aux grands
+                groupes ou enfermés dans des abonnements cloud opaques. En construisant ensemble des
+                modèles spécialisés et hébergeables gratuitement, chaque atelier, PME, étudiant ou
+                ingénieur profite du savoir collectif tout en gardant le contrôle de ses données.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">
+            <div class="footer__logo-box">
+              <img
+                src="assets/logo-tight.png"
+                alt="Logo pixel chien Cathy AI"
+                class="pixel-art"
+                width="32"
+                height="32"
+              />
+            </div>
+            <span class="footer__brand-name">Cathy AI</span>
+          </div>
+          <p class="footer__tagline">
+            Initiative collaborative à but non lucratif dédiée aux modèles d'IA Open Weight sur les
+            ressources de données industrielles. Fidèle à vos données : rien ne sort de chez vous.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4>NAVIGATION</h4>
+          <ul class="footer__list">
+            <li><a href="#modele">Cathy-AMDEC-12B-v1</a></li>
+            <li><a href="#guide">Guide Hugging Face</a></li>
+            <li><a href="#contribuer">Contribuer des données</a></li>
+            <li><a href="#actualites">Projets &amp; Mises à jour</a></li>
+            <li><a href="#faq">FAQ Open Weight</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h4>RESSOURCES</h4>
+          <ul class="footer__list">
+            <li>
+              <a
+                href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
+                data-hf-link
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Modèles sur Hugging Face ↗
+              </a>
+            </li>
+            <li><a href="#guide">Installer avec LM Studio</a></li>
+            <li><a href="#guide">Installer avec Ollama</a></li>
+            <li><a href="#contribuer">Proposer un domaine</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>Projet collaboratif à but non lucratif • Zéro tracking, zéro cookie publicitaire.</span>
+        <span class="footer__paw">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="3" y="3" width="2" height="3" />
+            <rect x="6" y="1" width="2" height="3" />
+            <rect x="9" y="1" width="2" height="3" />
+            <rect x="12" y="3" width="2" height="3" />
+            <rect x="5" y="7" width="7" height="5" />
+            <rect x="4" y="9" width="9" height="4" />
+            <rect x="6" y="13" width="5" height="2" />
+          </svg>
+          Par jeandl.fr • Open Weight &amp; Collaboratif
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
