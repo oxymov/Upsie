@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
-  hfRepoId: "cathy-ai/Cathy-AMDEC-12B-v1",
-  hfUrl: "https://huggingface.co/models?search=Cathy-AMDEC-12B-v1",
-  contactEmail: "contact@cathy-ai.org"
+  hfRepoId: "Jeandl/Cathy-AMDEC-12B-v1",
+  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1/tree/main",
+  contactEmail: "contact@upsie.dev"
 };
 
 /* ==========================================================================
