@@ -1743,3 +1743,93 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+.pixel-ribbon-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.ribbon-mascot {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 2px);
+  transform: translate(-50%, 18.5%);
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.card--mascot {
+  position: relative;
+}
+
+.card-mascot-boss {
+  position: absolute;
+  bottom: 100%;
+  right: 16px;
+  transform: translateY(12.5%);
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+.footer {
+  position: relative;
+}
+
+.footer-mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 18.5%);
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .card--mascot {
+    margin-top: 34px;
+  }
+
+  .card-mascot-boss {
+    width: 72px;
+    height: 72px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ribbon-mascot,
+  .footer-mascot {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card--mascot {
+    margin-top: 24px;
+  }
+
+  .card-mascot-boss {
+    width: 60px;
+    height: 60px;
+    right: 10px;
+  }
+
+  .ribbon-mascot,
+  .footer-mascot {
+    width: 64px;
+    height: 64px;
+  }
+}

@@ -205,16 +205,27 @@
       </div>
     </section>
 
-    <div class="pixel-ribbon" aria-hidden="true">
-      <div class="pixel-ribbon__track">
-        <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-c"></span>
-        <span class="px-s"></span><span class="px-w"></span><span class="px-w"></span><span class="px-c"></span>
-        <span class="px-i"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
-        <span class="px-c"></span><span class="px-i"></span><span class="px-i"></span><span class="px-c"></span>
-        <span class="px-w"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
-        <span class="px-i"></span><span class="px-c"></span><span class="px-s"></span><span class="px-w"></span>
-        <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-w"></span>
-        <span class="px-s"></span><span class="px-c"></span><span class="px-i"></span><span class="px-i"></span>
+    <div class="pixel-ribbon-wrap">
+      <img
+        src="assets/grosdodo.svg"
+        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='grosdodo.svg';}"
+        alt=""
+        aria-hidden="true"
+        class="ribbon-mascot pixel-art"
+        width="96"
+        height="96"
+      />
+      <div class="pixel-ribbon" aria-hidden="true">
+        <div class="pixel-ribbon__track">
+          <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-c"></span>
+          <span class="px-s"></span><span class="px-w"></span><span class="px-w"></span><span class="px-c"></span>
+          <span class="px-i"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
+          <span class="px-c"></span><span class="px-i"></span><span class="px-i"></span><span class="px-c"></span>
+          <span class="px-w"></span><span class="px-w"></span><span class="px-s"></span><span class="px-c"></span>
+          <span class="px-i"></span><span class="px-c"></span><span class="px-s"></span><span class="px-w"></span>
+          <span class="px-i"></span><span class="px-i"></span><span class="px-c"></span><span class="px-w"></span>
+          <span class="px-s"></span><span class="px-c"></span><span class="px-i"></span><span class="px-i"></span>
+        </div>
       </div>
     </div>
 
@@ -559,7 +570,17 @@ model = AutoModelForCausalLM.from_pretrained(
             </div>
           </div>
 
-          <div class="card">
+          <div class="card card--mascot">
+            <img
+              src="assets/boss.svg"
+              onerror="if(!this.dataset.f){this.dataset.f=1;this.src='boss.svg';}"
+              alt=""
+              aria-hidden="true"
+              class="card-mascot-boss pixel-art"
+              width="84"
+              height="84"
+              loading="lazy"
+            />
             <h3 style="margin: 0 0 6px; font-size: 1.2rem;">Participer ou proposer des données</h3>
             <p style="margin: 0 0 20px; font-size: 0.9rem; color: var(--ink-muted);">
               Vous avez des bases industrielles ou un besoin métier spécifique ? Préparez votre
@@ -781,6 +802,16 @@ model = AutoModelForCausalLM.from_pretrained(
   </main>
 
   <footer class="footer">
+    <img
+      src="assets/chill.svg"
+      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='chill.svg';}"
+      alt=""
+      aria-hidden="true"
+      class="footer-mascot pixel-art"
+      width="92"
+      height="92"
+      loading="lazy"
+    />
     <div class="container">
       <div class="footer__grid">
         <div>
