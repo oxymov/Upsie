@@ -8,7 +8,7 @@
     name="description"
     content="Projet collaboratif à but non lucratif pour développer des modèles d'IA sur les données industrielles. Testez et hébergez Cathy-AMDEC-12B-v1 gratuitement chez vous, sans collecte de données."
   />
-  <link rel="icon" type="image/png" href="assets/logo-tight.png" />
+  <link rel="icon" type="image/png" href="assets/logo-tight.png" id="site-favicon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,11 +20,12 @@
 <body>
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="#accueil" class="brand" aria-label="Cathy AI Accueil">
+      <a href="#accueil" class="brand" aria-label="Upsie AI Accueil">
         <img
           src="assets/logo-tight.png"
           alt="Logo pixel chien Cathy AI"
           class="brand__logo pixel-art"
+          data-logo-fallback
           width="36"
           height="36"
         />
@@ -162,6 +163,7 @@
                   src="assets/logo-tight.png"
                   alt="Mascotte chien Cathy AI en pixel art"
                   class="pixel-art"
+                  data-logo-fallback
                   width="64"
                   height="64"
                 />
@@ -472,7 +474,7 @@ model = AutoModelForCausalLM.from_pretrained(
           </div>
           <a
             href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
-                data-hf-link
+            data-hf-link
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--dark-coral"
@@ -632,6 +634,7 @@ model = AutoModelForCausalLM.from_pretrained(
         </div>
 
         <div class="updates-grid" id="updates-grid"></div>
+        <div class="updates-more-wrap" id="updates-more-wrap"></div>
       </div>
     </section>
 
@@ -688,23 +691,23 @@ model = AutoModelForCausalLM.from_pretrained(
                   <tbody>
                     <tr>
                       <td>Poids du modèle téléchargeables gratuitement</td>
-                      <td class="col-ow">Oui (Hugging Face)</td>
-                      <td>Oui</td>
+                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Oui (Hugging Face)</td>
+                      <td data-label="Open Source complet">Oui</td>
                     </tr>
                     <tr>
                       <td>Utilisation &amp; hébergement 100 % local</td>
-                      <td class="col-ow">Oui, libre et privé</td>
-                      <td>Oui</td>
+                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Oui, libre et privé</td>
+                      <td data-label="Open Source complet">Oui</td>
                     </tr>
                     <tr>
                       <td>Données d'entraînement rendues publiques</td>
-                      <td class="col-ow">Non — restent privées</td>
-                      <td>Oui, publiées</td>
+                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Non — restent privées</td>
+                      <td data-label="Open Source complet">Oui, publiées</td>
                     </tr>
                     <tr>
                       <td>Protection des contributeurs industriels</td>
-                      <td class="col-ow">Maximale</td>
-                      <td>Limitée</td>
+                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Maximale</td>
+                      <td data-label="Open Source complet">Limitée</td>
                     </tr>
                   </tbody>
                 </table>
@@ -787,11 +790,12 @@ model = AutoModelForCausalLM.from_pretrained(
                 src="assets/logo-tight.png"
                 alt="Logo pixel chien Cathy AI"
                 class="pixel-art"
+                data-logo-fallback
                 width="32"
                 height="32"
               />
             </div>
-            <span class="footer__brand-name">Cathy AI</span>
+            <span class="footer__brand-name">Upsie AI</span>
           </div>
           <p class="footer__tagline">
             Initiative collaborative à but non lucratif dédiée aux modèles d'IA Open Weight sur les

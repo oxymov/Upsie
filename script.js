@@ -1,8 +1,77 @@
 const SITE_CONFIG = {
   hfRepoId: "Jeandl/Cathy-AMDEC-12B-v1",
-  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1/tree/main",
+  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1/",
   contactEmail: "contact@upsie.dev"
 };
+
+const UPDATES_DEFAULT_LIMIT = 3;
+
+const LOGO_FALLBACK_SVG =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" shape-rendering="crispEdges">
+      <rect x="5" y="0" width="12" height="1" fill="#000000"/>
+      <rect x="4" y="1" width="1" height="2" fill="#000000"/>
+      <rect x="17" y="1" width="1" height="2" fill="#000000"/>
+      <rect x="5" y="1" width="12" height="2" fill="#F28482"/>
+      <rect x="3" y="3" width="1" height="2" fill="#000000"/>
+      <rect x="18" y="3" width="1" height="2" fill="#000000"/>
+      <rect x="4" y="3" width="6" height="2" fill="#F28482"/>
+      <rect x="10" y="3" width="2" height="6" fill="#FFFFFF"/>
+      <rect x="12" y="3" width="6" height="2" fill="#F28482"/>
+      <rect x="2" y="5" width="1" height="2" fill="#000000"/>
+      <rect x="19" y="5" width="1" height="2" fill="#000000"/>
+      <rect x="3" y="5" width="7" height="2" fill="#F28482"/>
+      <rect x="12" y="5" width="7" height="2" fill="#F28482"/>
+      <rect x="1" y="7" width="9" height="2" fill="#000000"/>
+      <rect x="12" y="7" width="9" height="2" fill="#000000"/>
+      <rect x="5" y="8" width="1" height="1" fill="#FFFFFF"/>
+      <rect x="13" y="8" width="1" height="1" fill="#FFFFFF"/>
+      <rect x="0" y="9" width="1" height="7" fill="#000000"/>
+      <rect x="1" y="9" width="2" height="7" fill="#1D1E2C"/>
+      <rect x="21" y="9" width="1" height="7" fill="#000000"/>
+      <rect x="19" y="9" width="2" height="7" fill="#1D1E2C"/>
+      <rect x="3" y="9" width="16" height="2" fill="#000000"/>
+      <rect x="3" y="11" width="7" height="1" fill="#000000"/>
+      <rect x="10" y="11" width="2" height="1" fill="#FFFFFF"/>
+      <rect x="12" y="11" width="7" height="1" fill="#000000"/>
+      <rect x="3" y="12" width="1" height="3" fill="#000000"/>
+      <rect x="18" y="12" width="1" height="3" fill="#000000"/>
+      <rect x="4" y="12" width="3" height="1" fill="#F28482"/>
+      <rect x="15" y="12" width="3" height="1" fill="#F28482"/>
+      <rect x="7" y="12" width="8" height="1" fill="#FFFFFF"/>
+      <rect x="4" y="13" width="1" height="2" fill="#F28482"/>
+      <rect x="17" y="13" width="1" height="2" fill="#F28482"/>
+      <rect x="5" y="13" width="12" height="6" fill="#FFFFFF"/>
+      <rect x="9" y="14" width="4" height="2" fill="#000000"/>
+      <rect x="3" y="15" width="2" height="1" fill="#000000"/>
+      <rect x="17" y="15" width="2" height="1" fill="#000000"/>
+      <rect x="1" y="16" width="1" height="2" fill="#000000"/>
+      <rect x="2" y="16" width="2" height="2" fill="#1D1E2C"/>
+      <rect x="4" y="16" width="1" height="3" fill="#000000"/>
+      <rect x="5" y="16" width="1" height="1" fill="#F28482"/>
+      <rect x="10" y="16" width="2" height="2" fill="#000000"/>
+      <rect x="16" y="16" width="1" height="1" fill="#F28482"/>
+      <rect x="17" y="16" width="1" height="3" fill="#000000"/>
+      <rect x="18" y="16" width="2" height="2" fill="#1D1E2C"/>
+      <rect x="20" y="16" width="1" height="2" fill="#000000"/>
+      <rect x="8" y="17" width="1" height="1" fill="#000000"/>
+      <rect x="13" y="17" width="1" height="1" fill="#000000"/>
+      <rect x="2" y="18" width="3" height="1" fill="#000000"/>
+      <rect x="8" y="18" width="2" height="1" fill="#000000"/>
+      <rect x="12" y="18" width="2" height="1" fill="#000000"/>
+      <rect x="17" y="18" width="3" height="1" fill="#000000"/>
+      <rect x="5" y="19" width="2" height="1" fill="#000000"/>
+      <rect x="7" y="19" width="1" height="1" fill="#F28482"/>
+      <rect x="8" y="19" width="6" height="1" fill="#FFFFFF"/>
+      <rect x="14" y="19" width="1" height="1" fill="#F28482"/>
+      <rect x="15" y="19" width="2" height="1" fill="#000000"/>
+      <rect x="6" y="20" width="3" height="1" fill="#000000"/>
+      <rect x="9" y="20" width="4" height="1" fill="#F28482"/>
+      <rect x="13" y="20" width="3" height="1" fill="#000000"/>
+      <rect x="8" y="21" width="6" height="1" fill="#000000"/>
+    </svg>`
+  );
 
 /* ==========================================================================
    ACTUALITÉS & AUTRES PROJETS
@@ -136,6 +205,7 @@ const FORMAT_SPECS = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  initLogoFallback();
   initSiteConfigLinks();
   initMobileNav();
   initHeroDemo();
@@ -148,6 +218,30 @@ document.addEventListener("DOMContentLoaded", () => {
   initFaqAccordion();
   initScrollSpy();
 });
+
+function initLogoFallback() {
+  const logoImages = document.querySelectorAll("[data-logo-fallback]");
+  const favicon = document.getElementById("site-favicon");
+
+  function applyFallback(img) {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "true";
+    img.src = LOGO_FALLBACK_SVG;
+
+    if (favicon && !favicon.dataset.fallbackApplied) {
+      favicon.dataset.fallbackApplied = "true";
+      favicon.type = "image/svg+xml";
+      favicon.href = LOGO_FALLBACK_SVG;
+    }
+  }
+
+  logoImages.forEach((img) => {
+    img.addEventListener("error", () => applyFallback(img));
+    if (img.complete && img.naturalWidth === 0) {
+      applyFallback(img);
+    }
+  });
+}
 
 function initSiteConfigLinks() {
   document.querySelectorAll("[data-hf-link]").forEach((el) => {
@@ -382,16 +476,24 @@ function initCopyButtons() {
 
 function initUpdatesGrid() {
   const grid = document.getElementById("updates-grid");
+  const moreWrap = document.getElementById("updates-more-wrap");
   const filters = document.querySelectorAll("[data-filter]");
   if (!grid) return;
 
-  function render(filter = "all") {
-    const items =
-      filter === "all"
-        ? UPDATES_AND_PROJECTS
-        : UPDATES_AND_PROJECTS.filter((item) => item.category === filter);
+  let currentFilter = "all";
+  let isExpanded = false;
 
-    grid.innerHTML = items
+  function render() {
+    const items =
+      currentFilter === "all"
+        ? UPDATES_AND_PROJECTS
+        : UPDATES_AND_PROJECTS.filter((item) => item.category === currentFilter);
+
+    const hasOverflow = items.length > UPDATES_DEFAULT_LIMIT;
+    const visibleItems =
+      hasOverflow && !isExpanded ? items.slice(0, UPDATES_DEFAULT_LIMIT) : items;
+
+    grid.innerHTML = visibleItems
       .map(
         (item) => `
       <article class="update-card">
@@ -410,16 +512,33 @@ function initUpdatesGrid() {
       </article>`
       )
       .join("");
+
+    if (!moreWrap) return;
+
+    if (hasOverflow) {
+      const remaining = items.length - UPDATES_DEFAULT_LIMIT;
+      const label = isExpanded ? "Voir moins −" : `Voir plus (+${remaining})`;
+      moreWrap.innerHTML = `<button type="button" class="updates-more-btn" aria-expanded="${isExpanded}">${label}</button>`;
+      const moreBtn = moreWrap.querySelector(".updates-more-btn");
+      moreBtn.addEventListener("click", () => {
+        isExpanded = !isExpanded;
+        render();
+      });
+    } else {
+      moreWrap.innerHTML = "";
+    }
   }
 
   filters.forEach((btn) => {
     btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      isExpanded = false;
       filters.forEach((f) => f.classList.toggle("is-active", f === btn));
-      render(btn.dataset.filter);
+      render();
     });
   });
 
-  render("all");
+  render();
 }
 
 function initContributionForm() {
