@@ -254,13 +254,14 @@
                 </div>
               </div>
               <a
-                href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
-                data-hf-link
+                id="model-hf-link"
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+                data-hf-link="q4"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--secondary btn--sm"
               >
-                Voir sur Hugging Face ↗
+                Voir la Q4 sur Hugging Face ↗
               </a>
             </div>
 
@@ -403,7 +404,7 @@
               <h3>Cherchez Cathy sur Hugging Face</h3>
               <p>
                 Dans la barre de recherche de LM Studio, tapez
-                <strong>Cathy-AMDEC-12B-v1</strong> puis choisissez la variante
+                <strong>Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF</strong> puis téléchargez la variante
                 <strong>Q4_K_M</strong> (~7,5 Go) adaptée à la majorité des PC et Mac.
               </p>
             </div>
@@ -420,11 +421,10 @@
 
           <div class="code-block">
             <div class="code-block__head">
-              <span class="code-block__lang">OLLAMA • LANCER EN 1 COMMANDE (VERSION Q4)</span>
+              <span class="code-block__lang">OLLAMA • INSTALLEZ OLLAMA.COM PUIS LANCEZ (Q4)</span>
               <button type="button" class="copy-btn" data-copy-target="code-ollama">Copier</button>
             </div>
-            <pre><code id="code-ollama"><span class="code-comment"># 1. Installez Ollama sur ollama.com puis lancez directement depuis Hugging Face :</span>
-ollama run <span class="code-accent">hf.co/cathy-ai/Cathy-AMDEC-12B-v1-GGUF:Q4_K_M</span></code></pre>
+            <pre><code id="code-ollama">ollama run <span class="code-accent">hf.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF</span></code></pre>
           </div>
         </div>
 
@@ -481,17 +481,28 @@ model = AutoModelForCausalLM.from_pretrained(
         <div class="hf-callout">
           <div class="hf-callout__text">
             <strong>Prêt à récupérer Cathy-AMDEC-12B-v1 ?</strong>
-            <span>Téléchargez les poids 16 bits ou Q4 gratuitement directement sur Hugging Face.</span>
+            <span>Téléchargez les poids Q4 (PC / Mac) ou 16 bits (serveur) gratuitement sur Hugging Face.</span>
           </div>
-          <a
-            href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
-            data-hf-link
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--dark-coral"
-          >
-            Ouvrir sur Hugging Face ↗
-          </a>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a
+              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+              data-hf-link="q4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--dark-coral"
+            >
+              Version Q4 (GGUF) ↗
+            </a>
+            <a
+              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1"
+              data-hf-link="fp16"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+            >
+              Version 16 bits ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -850,12 +861,22 @@ model = AutoModelForCausalLM.from_pretrained(
           <ul class="footer__list">
             <li>
               <a
-                href="https://huggingface.co/models?search=Cathy-AMDEC-12B-v1"
-                data-hf-link
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+                data-hf-link="q4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Modèles sur Hugging Face ↗
+                Cathy Q4 (GGUF) sur Hugging Face ↗
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1"
+                data-hf-link="fp16"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cathy 16 bits sur Hugging Face ↗
               </a>
             </li>
             <li><a href="#guide">Installer avec LM Studio</a></li>
