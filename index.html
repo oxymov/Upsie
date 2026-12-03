@@ -3,12 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cathy AI — IA industrielle collaborative, locale & Open Weight</title>
+
+  <!-- SEO principal -->
+  <title>Upsie AI — IA industrielle Open Weight &amp; AMDEC (Cathy 12B)</title>
   <meta
     name="description"
-    content="Projet collaboratif à but non lucratif pour développer des modèles d'IA sur les données industrielles. Testez et hébergez Cathy-AMDEC-12B-v1 gratuitement chez vous, sans collecte de données."
+    content="Projet non lucratif d'IA industrielle Open Weight. Testez et hébergez Cathy-AMDEC-12B-v1 gratuitement en local pour vos AMDEC, sans collecte de données."
   />
-  <link rel="icon" type="image/png" href="assets/logo-tight.png" id="site-favicon" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F28482" />
+  <link rel="canonical" href="https://upsie.dev/" />
+
+  <!-- Logo Upsie pour Google, navigateurs et mobile -->
+  <link rel="icon" type="image/svg+xml" href="assets/upsie-logo.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/upsie-logo.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/upsie-logo.png" />
+
+  <!-- Open Graph (LinkedIn, Discord, Slack...) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Upsie AI" />
+  <meta property="og:url" content="https://upsie.dev/" />
+  <meta property="og:title" content="Upsie AI — IA industrielle Open Weight &amp; AMDEC" />
+  <meta
+    property="og:description"
+    content="Projet collaboratif non lucratif d'IA industrielle. Téléchargez et hébergez Cathy-AMDEC-12B-v1 gratuitement en local, sans collecte de données."
+  />
+  <meta property="og:image" content="https://upsie.dev/assets/upsie-logo.png" />
+  <meta property="og:image:alt" content="Logo Upsie AI" />
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Upsie AI — IA industrielle Open Weight &amp; AMDEC" />
+  <meta
+    name="twitter:description"
+    content="IA industrielle gratuite, locale et Open Weight. Hébergez Cathy-AMDEC-12B-v1 chez vous pour vos analyses AMDEC, sans collecte de données."
+  />
+  <meta name="twitter:image" content="https://upsie.dev/assets/upsie-logo.png" />
+
+  <!-- Données structurées Google -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://upsie.dev/#website",
+          "url": "https://upsie.dev/",
+          "name": "Upsie AI",
+          "alternateName": ["Upsie", "upsie.dev", "Cathy AI"],
+          "inLanguage": "fr-FR"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://upsie.dev/#organization",
+          "name": "Upsie AI",
+          "url": "https://upsie.dev/",
+          "email": "contact@upsie.dev",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://upsie.dev/assets/upsie-logo.png"
+          },
+          "sameAs": [
+            "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1",
+            "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Cathy-AMDEC-12B-v1",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Windows, macOS, Linux",
+          "isAccessibleForFree": true,
+          "description": "Modèle d'IA Open Weight de 12 milliards de paramètres dédié à l'analyse AMDEC et aux données industrielles, hébergeable localement sans collecte de données.",
+          "url": "https://upsie.dev/#modele",
+          "downloadUrl": "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+          },
+          "publisher": {
+            "@id": "https://upsie.dev/#organization"
+          }
+        }
+      ]
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

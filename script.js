@@ -1,6 +1,6 @@
 const SITE_CONFIG = {
   hfRepoId: "Jeandl/Cathy-AMDEC-12B-v1",
-  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF",
+  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1/",
   contactEmail: "contact@upsie.dev"
 };
 
