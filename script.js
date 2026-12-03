@@ -294,7 +294,9 @@ function initHeroDemo() {
     chip.addEventListener("click", () => renderDemo(chip.dataset.demo));
   });
 
-  renderDemo("pompe");
+  if (!outputEl.children.length) {
+    renderDemo("pompe");
+  }
 }
 
 function initFormatSwitcher() {
@@ -327,7 +329,9 @@ function initFormatSwitcher() {
     btn.addEventListener("click", () => selectFormat(btn.dataset.format));
   });
 
-  selectFormat("q4");
+  if (!elNote.textContent.trim()) {
+    selectFormat("q4");
+  }
 }
 
 function initHardwareChecker() {
@@ -420,7 +424,9 @@ function initHardwareChecker() {
     });
   });
 
-  updateResult();
+  if (!headlineEl.textContent.trim()) {
+    updateResult();
+  }
 }
 
 function initGuideTabs() {
@@ -483,6 +489,17 @@ function initUpdatesGrid() {
   let currentFilter = "all";
   let isExpanded = false;
 
+  function bindMoreButton() {
+    if (!moreWrap) return;
+    const moreBtn = moreWrap.querySelector(".updates-more-btn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => {
+        isExpanded = !isExpanded;
+        render();
+      });
+    }
+  }
+
   function render() {
     const items =
       currentFilter === "all"
@@ -519,11 +536,7 @@ function initUpdatesGrid() {
       const remaining = items.length - UPDATES_DEFAULT_LIMIT;
       const label = isExpanded ? "Voir moins −" : `Voir plus (+${remaining})`;
       moreWrap.innerHTML = `<button type="button" class="updates-more-btn" aria-expanded="${isExpanded}">${label}</button>`;
-      const moreBtn = moreWrap.querySelector(".updates-more-btn");
-      moreBtn.addEventListener("click", () => {
-        isExpanded = !isExpanded;
-        render();
-      });
+      bindMoreButton();
     } else {
       moreWrap.innerHTML = "";
     }
@@ -538,7 +551,11 @@ function initUpdatesGrid() {
     });
   });
 
-  render();
+  if (grid.children.length > 0) {
+    bindMoreButton();
+  } else {
+    render();
+  }
 }
 
 function initContributionForm() {

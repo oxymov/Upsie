@@ -91,12 +91,26 @@
     }
   </script>
 
+  <!-- Chargement non bloquant des polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
   />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+  </noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -262,10 +276,15 @@
             <div class="hero-card__demo">
               <div class="demo-prompt">
                 <span class="demo-label">EXEMPLE DE QUESTION LOCALE</span>
-                <span id="demo-prompt-text"></span>
+                <span id="demo-prompt-text">AMDEC rapide : joint d'étanchéité sur pompe hydraulique haute pression.</span>
               </div>
 
-              <div class="demo-output" id="demo-output" aria-live="polite"></div>
+              <div class="demo-output" id="demo-output" aria-live="polite">
+                <div class="demo-output__row"><span class="demo-key">Mode de défaillance :</span> Fuite externe au niveau du joint torique</div>
+                <div class="demo-output__row"><span class="demo-key">Cause probable :</span> Usure thermique ou surpression transitoire</div>
+                <div class="demo-output__row"><span class="demo-key">Effet système :</span> Chute de pression, arrêt ligne et risque glissade</div>
+                <div class="demo-output__row"><span class="demo-key">Action préventive :</span> Contrôle pression + remplacement préventif 2 000 h</div>
+              </div>
 
               <div class="demo-controls">
                 <div class="demo-pills" role="group" aria-label="Choisir un exemple AMDEC">
@@ -384,7 +403,9 @@
               </div>
             </div>
 
-            <p class="spec-note" id="spec-note"></p>
+            <p class="spec-note" id="spec-note">
+              Recommandé pour 95 % des utilisateurs : quasi aucune perte de qualité pratique, fluide sur un PC équipé d'une carte graphique récente (ex. RTX 3060 12 Go / 4060 / 4070) ou sur un Mac Apple Silicon 16 Go.
+            </p>
           </div>
 
           <div class="card card--soft">
@@ -429,8 +450,10 @@
 
             <div class="checker-result" aria-live="polite">
               <span class="checker-result__badge" id="checker-badge">Q4 OPTIMAL &amp; FLUIDE</span>
-              <p class="checker-result__headline" id="checker-headline"></p>
-              <p class="checker-result__text" id="checker-text"></p>
+              <p class="checker-result__headline" id="checker-headline">Configuration idéale pour la version Q4.</p>
+              <p class="checker-result__text" id="checker-text">
+                Avec 12 à 16 Go de VRAM, le modèle Q4 (~7,5 Go) tient entièrement en carte graphique : réponses rapides et confortables, 100 % hors-ligne.
+              </p>
             </div>
           </div>
         </div>
@@ -747,8 +770,56 @@ model = AutoModelForCausalLM.from_pretrained(
           </div>
         </div>
 
-        <div class="updates-grid" id="updates-grid"></div>
-        <div class="updates-more-wrap" id="updates-more-wrap"></div>
+        <div class="updates-grid" id="updates-grid">
+          <article class="update-card">
+            <div>
+              <div class="update-card__meta">
+                <span class="status-tag status-tag--live">DISPONIBLE</span>
+                <span class="update-card__date">v1.0 • Actuel</span>
+              </div>
+              <h3>Sortie de Cathy-AMDEC-12B-v1</h3>
+              <p>Premier modèle Open Weight spécialisé dans l'analyse AMDEC et les données industrielles. Disponible gratuitement sur Hugging Face en formats 16 bits et Q4.</p>
+            </div>
+            <div class="update-card__foot">
+              <span>Modèle 12B</span>
+              <a class="update-link" href="#guide">Installer le modèle →</a>
+            </div>
+          </article>
+
+          <article class="update-card">
+            <div>
+              <div class="update-card__meta">
+                <span class="status-tag status-tag--progress">EN COURS</span>
+                <span class="update-card__date">Prochaine étape</span>
+              </div>
+              <h3>Enrichissement AMDEC v1.1 — Appel à données</h3>
+              <p>Collecte collaborative de grilles AMDEC procédé, produit et moyen. Vos bases restent strictement privées et servent uniquement à affiner la prochaine version.</p>
+            </div>
+            <div class="update-card__foot">
+              <span>Communauté</span>
+              <a class="update-link" href="#contribuer">Contribuer →</a>
+            </div>
+          </article>
+
+          <article class="update-card">
+            <div>
+              <div class="update-card__meta">
+                <span class="status-tag status-tag--soon">À VENIR</span>
+                <span class="update-card__date">Feuille de route</span>
+              </div>
+              <h3>Cathy-Qualité &amp; Résolution 8D</h3>
+              <p>Futur modèle dédié aux rapports 8D, analyses causes racines (5 Pourquoi, Ishikawa) et retours d'expérience qualité en usine.</p>
+            </div>
+            <div class="update-card__foot">
+              <span>Autre projet</span>
+              <a class="update-link" href="#contribuer">Proposer un besoin →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="updates-more-wrap" id="updates-more-wrap">
+          <button type="button" class="updates-more-btn" aria-expanded="false">Voir plus (+3)</button>
+        </div>
       </div>
     </section>
 
@@ -928,7 +999,7 @@ model = AutoModelForCausalLM.from_pretrained(
         </div>
 
         <div class="footer__col">
-          <h4>NAVIGATION</h4>
+          <h3>NAVIGATION</h3>
           <ul class="footer__list">
             <li><a href="#modele">Cathy-AMDEC-12B-v1</a></li>
             <li><a href="#guide">Guide Hugging Face</a></li>
@@ -939,7 +1010,7 @@ model = AutoModelForCausalLM.from_pretrained(
         </div>
 
         <div class="footer__col">
-          <h4>RESSOURCES</h4>
+          <h3>RESSOURCES</h3>
           <ul class="footer__list">
             <li>
               <a
@@ -986,6 +1057,6 @@ model = AutoModelForCausalLM.from_pretrained(
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
