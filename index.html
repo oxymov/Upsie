@@ -11,16 +11,16 @@
     content="Projet non lucratif d'IA industrielle Open Weight. Découvrez Cathy-AMDEC-12B-v2 (dataset +140 %, Apache 2.0) gratuitement en local, et notre futur modèle USO dédié au choix des matériaux."
   />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#1D1E2C" />
+  <meta name="theme-color" content="#F28482" />
   <link rel="canonical" href="https://upsie.dev/" />
 
   <!-- Logo Upsie pour Google (multiples de 48 px), navigateurs et mobile -->
-  <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
-  <link rel="icon" type="image/svg+xml" href="upsie-logo.svg?v=2" />
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2" />
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <link rel="icon" href="favicon.ico?v=3" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="upsie-logo.svg?v=3" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=3" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3" />
   <link rel="manifest" href="site.webmanifest" />
 
   <!-- Open Graph (LinkedIn, Discord, Slack...) -->
@@ -568,148 +568,6 @@
           </div>
         </div>
 
-        <div class="card benchmark-card scroll-anchor" id="benchmark">
-          <div class="benchmark-head">
-            <div>
-              <div class="eyebrow">BENCHMARK INTERNE • ÉVALUÉ SUR 100</div>
-              <h3 class="benchmark-title">Ce qui change avec Cathy-AMDEC-v2</h3>
-            </div>
-            <div class="benchmark-kpis">
-              <span class="badge badge--mint">+140 % dataset</span>
-              <span class="badge badge--coral">83 / 100 tableaux exploitables</span>
-              <span class="badge">70 / 100 exploitation / moyen</span>
-            </div>
-          </div>
-
-          <div class="compare-wrap">
-            <table class="compare-table benchmark-table">
-              <thead>
-                <tr>
-                  <th>Critère (évalué sur 100)</th>
-                  <th>Mistral-NEMO-12B*</th>
-                  <th>Cathy-AMDEC-V1</th>
-                  <th class="is-highlight">Cathy-AMDEC-V2</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Tableaux AMDEC exploitables <em>(format complet)</em></td>
-                  <td data-label="Mistral-NEMO*">
-                    <div class="bench-cell">
-                      <span class="bench-score">20</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 20%;"></span></span>
-                    </div>
-                  </td>
-                  <td data-label="Cathy V1">
-                    <div class="bench-cell">
-                      <span class="bench-score">0</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 0%;"></span></span>
-                    </div>
-                  </td>
-                  <td class="is-v2 is-best" data-label="Cathy V2">
-                    <div class="bench-cell">
-                      <span class="bench-score">83</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 83%;"></span></span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Théorie et méthodologie AMDEC</td>
-                  <td class="is-best" data-label="Mistral-NEMO*">
-                    <div class="bench-cell">
-                      <span class="bench-score">70</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
-                    </div>
-                  </td>
-                  <td data-label="Cathy V1">
-                    <div class="bench-cell">
-                      <span class="bench-score">63</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 63%;"></span></span>
-                    </div>
-                  </td>
-                  <td class="is-v2" data-label="Cathy V2">
-                    <div class="bench-cell">
-                      <span class="bench-score">65</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 65%;"></span></span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Suivi d'une grille imposée et calcul IPR</td>
-                  <td data-label="Mistral-NEMO*">
-                    <div class="bench-cell">
-                      <span class="bench-score">40</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
-                    </div>
-                  </td>
-                  <td data-label="Cathy V1">
-                    <div class="bench-cell">
-                      <span class="bench-score">5</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 5%;"></span></span>
-                    </div>
-                  </td>
-                  <td class="is-v2 is-best" data-label="Cathy V2">
-                    <div class="bench-cell">
-                      <span class="bench-score">55</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 55%;"></span></span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>AMDEC Exploitation / Moyen</td>
-                  <td data-label="Mistral-NEMO*">
-                    <div class="bench-cell">
-                      <span class="bench-score">45</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
-                    </div>
-                  </td>
-                  <td data-label="Cathy V1">
-                    <div class="bench-cell">
-                      <span class="bench-score">30</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
-                    </div>
-                  </td>
-                  <td class="is-v2 is-best" data-label="Cathy V2">
-                    <div class="bench-cell">
-                      <span class="bench-score">70</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>AMDEC Produit neuf / Process</td>
-                  <td class="is-best" data-label="Mistral-NEMO*">
-                    <div class="bench-cell">
-                      <span class="bench-score">45</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
-                    </div>
-                  </td>
-                  <td data-label="Cathy V1">
-                    <div class="bench-cell">
-                      <span class="bench-score">40</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
-                    </div>
-                  </td>
-                  <td class="is-v2" data-label="Cathy V2">
-                    <div class="bench-cell">
-                      <span class="bench-score">30</span>
-                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="benchmark-note">
-            *Estimations pour Mistral-NEMO-12B (modèle de base). Les cases mises en avant indiquent
-            le meilleur score sur chaque ligne. La v2 fait un bond majeur sur les tableaux AMDEC
-            complets exploitables (0 → 83), le respect de grille avec calcul IPR (5 → 55) et
-            l'AMDEC Exploitation / Moyen (30 → 70). L'AMDEC Produit neuf / Process reste notre axe
-            d'amélioration prioritaire pour les prochaines itérations.
-          </p>
-        </div>
-
         <div class="upcoming-block scroll-anchor" id="modeles-a-venir">
           <div class="upcoming-header">
             <div>
@@ -805,6 +663,176 @@
               </div>
               <a href="#contribuer" class="update-link">Proposer un modèle ou un domaine →</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benchmark-section" id="benchmark">
+      <div class="container">
+        <div class="benchmark-grid">
+          <div class="benchmark-side">
+            <div class="eyebrow">BENCHMARK INTERNE • ÉVALUÉ SUR 100</div>
+            <h2 class="section-title">Ce qui change avec Cathy-AMDEC-v2</h2>
+            <p class="benchmark-lead">
+              Comparée à la v1 et à son modèle de base <strong>Mistral-NEMO-12B</strong>, la v2
+              progresse nettement sur les tableaux AMDEC complets et exploitables, en toute
+              transparence sur ses axes encore perfectibles.
+            </p>
+
+            <div class="benchmark-highlights" aria-label="Points clés du benchmark v2">
+              <div class="bench-kpi bench-kpi--mint">
+                <span class="bench-kpi__val">+140&nbsp;%</span>
+                <div>
+                  <strong>Dataset d'entraînement</strong>
+                  <span>Base d'exemples élargie par rapport à la v1</span>
+                </div>
+              </div>
+              <div class="bench-kpi bench-kpi--coral">
+                <span class="bench-kpi__val">83&nbsp;/&nbsp;100</span>
+                <div>
+                  <strong>Tableaux exploitables</strong>
+                  <span>Contre 0 en v1 et 20* pour Mistral-NEMO</span>
+                </div>
+              </div>
+              <div class="bench-kpi">
+                <span class="bench-kpi__val">70&nbsp;/&nbsp;100</span>
+                <div>
+                  <strong>AMDEC Exploitation / Moyen</strong>
+                  <span>Et 55 / 100 sur grille imposée &amp; calcul IPR</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="#guide" class="update-link benchmark-cta">Installer et tester la v2 en local&nbsp;→</a>
+          </div>
+
+          <div class="card benchmark-panel">
+            <div class="compare-wrap">
+              <table class="compare-table benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Critère <span>(sur 100)</span></th>
+                    <th>Mistral-NEMO-12B*</th>
+                    <th>Cathy-AMDEC-V1</th>
+                    <th class="is-highlight">Cathy-AMDEC-V2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Tableaux AMDEC exploitables <em>(format complet)</em></td>
+                    <td data-label="Mistral-NEMO*">
+                      <div class="bench-cell">
+                        <span class="bench-score">20</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 20%;"></span></span>
+                      </div>
+                    </td>
+                    <td data-label="Cathy V1">
+                      <div class="bench-cell">
+                        <span class="bench-score">0</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 0%;"></span></span>
+                      </div>
+                    </td>
+                    <td class="is-v2 is-best" data-label="Cathy V2">
+                      <div class="bench-cell">
+                        <span class="bench-score">83</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 83%;"></span></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Théorie et méthodologie AMDEC</td>
+                    <td class="is-best" data-label="Mistral-NEMO*">
+                      <div class="bench-cell">
+                        <span class="bench-score">70</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
+                      </div>
+                    </td>
+                    <td data-label="Cathy V1">
+                      <div class="bench-cell">
+                        <span class="bench-score">63</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 63%;"></span></span>
+                      </div>
+                    </td>
+                    <td class="is-v2" data-label="Cathy V2">
+                      <div class="bench-cell">
+                        <span class="bench-score">65</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 65%;"></span></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Suivi d'une grille imposée et calcul IPR</td>
+                    <td data-label="Mistral-NEMO*">
+                      <div class="bench-cell">
+                        <span class="bench-score">40</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
+                      </div>
+                    </td>
+                    <td data-label="Cathy V1">
+                      <div class="bench-cell">
+                        <span class="bench-score">5</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 5%;"></span></span>
+                      </div>
+                    </td>
+                    <td class="is-v2 is-best" data-label="Cathy V2">
+                      <div class="bench-cell">
+                        <span class="bench-score">55</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 55%;"></span></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>AMDEC Exploitation / Moyen</td>
+                    <td data-label="Mistral-NEMO*">
+                      <div class="bench-cell">
+                        <span class="bench-score">45</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
+                      </div>
+                    </td>
+                    <td data-label="Cathy V1">
+                      <div class="bench-cell">
+                        <span class="bench-score">30</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
+                      </div>
+                    </td>
+                    <td class="is-v2 is-best" data-label="Cathy V2">
+                      <div class="bench-cell">
+                        <span class="bench-score">70</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>AMDEC Produit neuf / Process</td>
+                    <td class="is-best" data-label="Mistral-NEMO*">
+                      <div class="bench-cell">
+                        <span class="bench-score">45</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
+                      </div>
+                    </td>
+                    <td data-label="Cathy V1">
+                      <div class="bench-cell">
+                        <span class="bench-score">40</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
+                      </div>
+                    </td>
+                    <td class="is-v2" data-label="Cathy V2">
+                      <div class="bench-cell">
+                        <span class="bench-score">30</span>
+                        <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="benchmark-note">
+              *Estimations pour Mistral-NEMO-12B (modèle de base). Les cases encadrées indiquent
+              le meilleur score de chaque ligne. L'AMDEC Produit neuf / Process reste notre axe
+              d'amélioration prioritaire pour les prochaines itérations.
+            </p>
           </div>
         </div>
       </div>

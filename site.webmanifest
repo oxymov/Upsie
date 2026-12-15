@@ -4,8 +4,8 @@
   "description": "Modèles d'IA industrielle Open Weight, gratuits et 100 % locaux (Cathy-AMDEC-12B-v2, USO v1).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1D1E2C",
-  "theme_color": "#1D1E2C",
+  "background_color": "#FFFFFF",
+  "theme_color": "#F28482",
   "icons": [
     {
       "src": "/favicon-192x192.png",
