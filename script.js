@@ -1,9 +1,37 @@
 const SITE_CONFIG = {
-  hfRepoId: "Jeandl/Cathy-AMDEC-12B-v1",
-  hfUrl: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1/",
+  hfAuthor: "Jeandl",
+  hfRepos: {
+    v2Q4: "Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF",
+    v2Fp16: "Jeandl/Cathy-AMDEC-12B-v2",
+    v1Q4: "Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF",
+    v1Fp16: "Jeandl/Cathy-AMDEC-12B-v1"
+  },
+  hfLinks: {
+    q4: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF",
+    fp16: "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2",
+    "v1-q4": "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF",
+    "v1-fp16": "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1",
+    profile: "https://huggingface.co/Jeandl"
+  },
   contactEmail: "contact@upsie.dev"
 };
 
+/* Relevé vérifié sur l'API Hugging Face le 15/12/2026 (utilisé avant réponse ou hors-ligne) */
+const HF_STATS_FALLBACK = {
+  snapshotDate: "15/12/2026",
+  v2Q4: { month: 433, total: 433 },
+  v2Fp16: { month: 91, total: 91 },
+  v1Q4: { month: 1281, total: 1281 },
+  v1Fp16: { month: 296, total: 296 },
+  v2: { month: 524, total: 524 },
+  v1: { month: 1577, total: 1577 },
+  allCathy: { month: 2101, total: 2101 }
+};
+
+let hfStatsState = { ...HF_STATS_FALLBACK, live: false };
+let activeFormat = "q4";
+
+const numberFormatter = new Intl.NumberFormat("fr-FR");
 const UPDATES_DEFAULT_LIMIT = 3;
 
 const LOGO_FALLBACK_SVG =
@@ -77,32 +105,46 @@ const LOGO_FALLBACK_SVG =
    ACTUALITÉS & AUTRES PROJETS
    Ajoutez simplement un objet dans ce tableau pour publier une mise à jour
    ou présenter un nouveau projet sur la page.
-   Catégories disponibles : "cathy", "update", "projet"
-   Statuts disponibles    : "live" (DISPONIBLE), "progress" (EN COURS), "soon" (À VENIR)
+   Catégories disponibles : "cathy", "uso", "update", "projet"
+   Statuts disponibles    : "new" (NOUVEAU), "live" (DISPONIBLE),
+                            "progress" (EN COURS), "soon" (À VENIR)
    ========================================================================== */
 const UPDATES_AND_PROJECTS = [
   {
     category: "cathy",
-    status: "live",
-    statusLabel: "DISPONIBLE",
-    date: "v1.0 • Actuel",
-    title: "Sortie de Cathy-AMDEC-12B-v1",
+    status: "new",
+    statusLabel: "NOUVEAU",
+    date: "v2.0 • Déc. 2026",
+    title: "Sortie de Cathy-AMDEC-12B-v2",
     description:
-      "Premier modèle Open Weight spécialisé dans l'analyse AMDEC et les données industrielles. Disponible gratuitement sur Hugging Face en formats 16 bits et Q4.",
+      "Nouvelle version basée sur Mistral-Nemo-12B avec un dataset +140 % plus riche : 83/100 sur les tableaux AMDEC exploitables, meilleur calcul IPR et licence Apache 2.0.",
     tag: "Modèle 12B",
-    linkLabel: "Installer le modèle",
+    linkLabel: "Installer la v2",
     linkHref: "#guide"
+  },
+  {
+    category: "uso",
+    status: "progress",
+    statusLabel: "EN PRÉPARATION",
+    date: "USO v1 • Bientôt",
+    title: "USO v1 — Choix des matériaux",
+    description:
+      "Préparation d'un nouveau modèle dédié à la sélection des matériaux à partir de bases de données actives, en prenant en compte des milliers de combinaisons et de nombreuses propriétés.",
+    tag: "Matériaux",
+    linkLabel: "Contribuer",
+    linkHref: "#contribuer",
+    presetDomain: "Choix des matériaux (USO v1)"
   },
   {
     category: "update",
     status: "progress",
     statusLabel: "EN COURS",
-    date: "Prochaine étape",
-    title: "Enrichissement AMDEC v1.1 — Appel à données",
+    date: "Cathy v2.x",
+    title: "Renforcer l'AMDEC Produit neuf / Process",
     description:
-      "Collecte collaborative de grilles AMDEC procédé, produit et moyen. Vos bases restent strictement privées et servent uniquement à affiner la prochaine version.",
-    tag: "Communauté",
-    linkLabel: "Contribuer",
+      "Suite au benchmark v2, nous collectons des grilles AMDEC produit neuf et process pour faire progresser ce volet. Vos bases restent strictement privées.",
+    tag: "Appel à données",
+    linkLabel: "Participer",
     linkHref: "#contribuer"
   },
   {
@@ -115,7 +157,8 @@ const UPDATES_AND_PROJECTS = [
       "Futur modèle dédié aux rapports 8D, analyses causes racines (5 Pourquoi, Ishikawa) et retours d'expérience qualité en usine.",
     tag: "Autre projet",
     linkLabel: "Proposer un besoin",
-    linkHref: "#contribuer"
+    linkHref: "#contribuer",
+    presetDomain: "Qualité & Résolution de problèmes (8D)"
   },
   {
     category: "projet",
@@ -130,16 +173,16 @@ const UPDATES_AND_PROJECTS = [
     linkHref: "#contribuer"
   },
   {
-    category: "update",
-    status: "progress",
-    statusLabel: "EN COURS",
-    date: "Documentation",
-    title: "Guides de déploiement PME & ateliers",
+    category: "cathy",
+    status: "soon",
+    statusLabel: "ARCHIVE",
+    date: "v1.0 • Déc. 2026",
+    title: "Sortie de Cathy-AMDEC-12B-v1",
     description:
-      "Fiches pratiques pour héberger Cathy sur un poste local ou un serveur interne d'entreprise, 100 % isolé d'Internet.",
-    tag: "Ressource",
-    linkLabel: "Voir le guide",
-    linkHref: "#guide"
+      "Première version Open Weight publiée sur Hugging Face en Q4 GGUF et 16 bits. Elle reste accessible en archive depuis notre profil.",
+    tag: "Archive v1",
+    linkLabel: "Voir sur Hugging Face",
+    linkHref: SITE_CONFIG.hfLinks["v1-q4"]
   },
   {
     category: "projet",
@@ -156,32 +199,104 @@ const UPDATES_AND_PROJECTS = [
 ];
 
 const AMDEC_DEMOS = {
+  freinage: {
+    prompt: "AMDEC structurée : système de freinage d'urgence d'un véhicule électrique (ISO 26262).",
+    entries: [
+      {
+        name: "Actionneur hydraulique",
+        g: 9,
+        f: 3,
+        d: 4,
+        ipr: 108,
+        level: "high",
+        detail: "Fuite liquide / perte d'étanchéité → Rupture joint torique"
+      },
+      {
+        name: "Électrovanne de régulation",
+        g: 9,
+        f: 2,
+        d: 4,
+        ipr: 72,
+        level: "mid",
+        detail: "Blocage en position ouverte → Contamination fluide / bobine"
+      },
+      {
+        name: "Capteur de pression",
+        g: 7,
+        f: 2,
+        d: 3,
+        ipr: 42,
+        level: "",
+        detail: "Dérive du signal analogique → Vieillissement / décalage"
+      }
+    ],
+    diagnostic: "▲ Diagnostic : 1 risque critique (IPR > 100) • 2 modérés"
+  },
   pompe: {
-    prompt: "AMDEC rapide : joint d'étanchéité sur pompe hydraulique haute pression.",
-    rows: [
-      { key: "Mode de défaillance", val: "Fuite externe au niveau du joint torique" },
-      { key: "Cause probable", val: "Usure thermique ou surpression transitoire" },
-      { key: "Effet système", val: "Chute de pression, arrêt ligne et risque glissade" },
-      { key: "Action préventive", val: "Contrôle pression + remplacement préventif 2 000 h" }
-    ]
+    prompt: "AMDEC moyen : pompe hydraulique haute pression sur presse d'atelier.",
+    entries: [
+      {
+        name: "Joint torique d'étanchéité",
+        g: 8,
+        f: 4,
+        d: 4,
+        ipr: 128,
+        level: "high",
+        detail: "Fuite externe → Usure thermique ou surpression transitoire"
+      },
+      {
+        name: "Clapet de décharge",
+        g: 9,
+        f: 2,
+        d: 4,
+        ipr: 72,
+        level: "mid",
+        detail: "Ouverture bloquée → Grippage ressort / impuretés huile"
+      },
+      {
+        name: "Filtre d'aspiration",
+        g: 5,
+        f: 4,
+        d: 3,
+        ipr: 60,
+        level: "mid",
+        detail: "Colmatage progressif → Espacement excessif des vidanges"
+      }
+    ],
+    diagnostic: "▲ Diagnostic : 1 risque critique • Remplacement joint préventif 2 000 h"
   },
   soudure: {
     prompt: "AMDEC procédé : dérive de position sur poste de soudure robotisé.",
-    rows: [
-      { key: "Mode de défaillance", val: "Cordon décalé / manque de pénétration" },
-      { key: "Cause probable", val: "Jeu mécanique du gabarit de bridage pièce" },
-      { key: "Effet client", val: "Non-conformité mécanique détectée tardivement" },
-      { key: "Action préventive", val: "Capteur présence bridage + contrôle 1re pièce" }
-    ]
-  },
-  capteur: {
-    prompt: "AMDEC moyen : dérive d'un capteur de température sur four industriel.",
-    rows: [
-      { key: "Mode de défaillance", val: "Mesure sous-estimée de 15 °C en continu" },
-      { key: "Cause probable", val: "Encrassement sonde ou dérive d'étalonnage" },
-      { key: "Effet produit", val: "Surchauffe du lot et rebut matière" },
-      { key: "Action préventive", val: "Double sonde redondante + étalonnage trimestriel" }
-    ]
+    entries: [
+      {
+        name: "Gabarit de bridage pièce",
+        g: 8,
+        f: 3,
+        d: 5,
+        ipr: 120,
+        level: "high",
+        detail: "Cordon décalé → Jeu mécanique / non-conformité tardive"
+      },
+      {
+        name: "Buse & fil d'apport",
+        g: 6,
+        f: 4,
+        d: 3,
+        ipr: 72,
+        level: "mid",
+        detail: "Manque de pénétration → Encrassement buse / débit gaz"
+      },
+      {
+        name: "Capteur présence pièce",
+        g: 7,
+        f: 2,
+        d: 3,
+        ipr: 42,
+        level: "",
+        detail: "Faux signal OK → Projections de soudure sur la cellule"
+      }
+    ],
+    diagnostic: "▲ Diagnostic : 1 risque critique • Contrôle 1re pièce + capteur bridage"
   }
 };
 
@@ -191,6 +306,9 @@ const FORMAT_SPECS = {
     vram: "8 à 12 Go VRAM (GPU)",
     ram: "16 Go RAM (Mac / CPU)",
     usage: "Idéal pour PC & Mac courants",
+    hfKey: "q4",
+    hfLabel: "Voir la v2 Q4 sur Hugging Face\u00A0↗",
+    statLabel: "V2 • Q4 GGUF",
     note:
       "Recommandé pour 95 % des utilisateurs : quasi aucune perte de qualité pratique, fluide sur un PC équipé d'une carte graphique récente (ex. RTX 3060 12 Go / 4060 / 4070) ou sur un Mac Apple Silicon 16 Go."
   },
@@ -199,10 +317,17 @@ const FORMAT_SPECS = {
     vram: "28 à 32 Go VRAM (GPU)",
     ram: "36 à 48 Go mémoire unifiée",
     usage: "Serveur interne & précision max",
+    hfKey: "fp16",
+    hfLabel: "Voir la v2 16 bits sur Hugging Face\u00A0↗",
+    statLabel: "V2 • 16 bits",
     note:
-      "Format pleine précision (16 bits). Destiné aux stations de travail, serveurs dédiés (ex. GPU 32 Go / 48 Go ou bi-GPU 24 Go) ou Mac Pro / Studio 36 Go+ pour le fine-tuning et l'évaluation rigoureuse."
+      "Format pleine précision (BF16 / safetensors, basé sur Mistral-Nemo-12B). Destiné aux stations de travail, serveurs dédiés (ex. GPU 32 Go / 48 Go ou bi-GPU 24 Go) ou Mac Studio 36 Go+ pour le fine-tuning et l'évaluation rigoureuse."
   }
 };
+
+function formatCount(value) {
+  return numberFormatter.format(Math.max(0, Math.round(Number(value) || 0)));
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   initLogoFallback();
@@ -214,25 +339,20 @@ document.addEventListener("DOMContentLoaded", () => {
   initGuideTabs();
   initCopyButtons();
   initUpdatesGrid();
+  initDomainPresetLinks();
   initContributionForm();
   initFaqAccordion();
   initScrollSpy();
+  initHuggingFaceStats();
 });
 
 function initLogoFallback() {
   const logoImages = document.querySelectorAll("[data-logo-fallback]");
-  const favicon = document.getElementById("site-favicon");
 
   function applyFallback(img) {
     if (img.dataset.fallbackApplied) return;
     img.dataset.fallbackApplied = "true";
     img.src = LOGO_FALLBACK_SVG;
-
-    if (favicon && !favicon.dataset.fallbackApplied) {
-      favicon.dataset.fallbackApplied = "true";
-      favicon.type = "image/svg+xml";
-      favicon.href = LOGO_FALLBACK_SVG;
-    }
   }
 
   logoImages.forEach((img) => {
@@ -245,7 +365,11 @@ function initLogoFallback() {
 
 function initSiteConfigLinks() {
   document.querySelectorAll("[data-hf-link]").forEach((el) => {
-    el.setAttribute("href", SITE_CONFIG.hfUrl);
+    const key = el.dataset.hfLink;
+    const url = SITE_CONFIG.hfLinks[key];
+    if (url) {
+      el.setAttribute("href", url);
+    }
   });
 }
 
@@ -278,15 +402,49 @@ function initHeroDemo() {
     if (!data) return;
 
     promptEl.textContent = data.prompt;
-    outputEl.innerHTML = data.rows
-      .map(
-        (r) =>
-          `<div class="demo-output__row"><span class="demo-key">${r.key} :</span> ${r.val}</div>`
-      )
-      .join("");
+    outputEl.textContent = "";
+
+    data.entries.forEach((entry) => {
+      const row = document.createElement("div");
+      row.className = "demo-entry";
+
+      const top = document.createElement("div");
+      top.className = "demo-entry__top";
+
+      const name = document.createElement("span");
+      name.className = "demo-entry__name";
+      name.textContent = entry.name;
+
+      const scores = document.createElement("span");
+      scores.className = "demo-entry__scores";
+      scores.textContent = `G${entry.g} · F${entry.f} · D${entry.d} `;
+
+      const ipr = document.createElement("span");
+      ipr.className = "demo-ipr" + (entry.level ? ` demo-ipr--${entry.level}` : "");
+      ipr.textContent = `IPR ${entry.ipr}`;
+      scores.appendChild(ipr);
+
+      top.appendChild(name);
+      top.appendChild(scores);
+
+      const detail = document.createElement("div");
+      detail.className = "demo-entry__detail";
+      detail.textContent = entry.detail;
+
+      row.appendChild(top);
+      row.appendChild(detail);
+      outputEl.appendChild(row);
+    });
+
+    const diag = document.createElement("div");
+    diag.className = "demo-diag";
+    diag.textContent = data.diagnostic;
+    outputEl.appendChild(diag);
 
     chips.forEach((chip) => {
-      chip.classList.toggle("is-active", chip.dataset.demo === key);
+      const active = chip.dataset.demo === key;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -295,7 +453,114 @@ function initHeroDemo() {
   });
 
   if (!outputEl.children.length) {
-    renderDemo("pompe");
+    renderDemo("freinage");
+  }
+}
+
+function renderHfStats() {
+  const spec = FORMAT_SPECS[activeFormat] || FORMAT_SPECS.q4;
+  const fmtStats = activeFormat === "fp16" ? hfStatsState.v2Fp16 : hfStatsState.v2Q4;
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  setText("hf-stat-fmt-label", spec.statLabel);
+  setText("hf-stat-fmt-total", formatCount(fmtStats.total));
+  setText("hf-stat-fmt-month", `${formatCount(fmtStats.month)} sur 30 jours`);
+
+  setText("hf-stat-v2-total", formatCount(hfStatsState.v2.total));
+  setText("hf-stat-v2-month", `${formatCount(hfStatsState.v2.month)} sur 30 jours`);
+
+  setText("hf-stat-all-total", formatCount(hfStatsState.allCathy.total));
+  setText("hf-stat-all-month", `${formatCount(hfStatsState.allCathy.month)} sur 30 jours`);
+
+  setText("hf-stat-v1-total", formatCount(hfStatsState.v1.total));
+  setText("hero-hf-total", formatCount(hfStatsState.allCathy.total));
+  setText("hero-hf-v2", formatCount(hfStatsState.v2.total));
+
+  ["hf-live-dot", "hero-live-dot"].forEach((id) => {
+    const dot = document.getElementById(id);
+    if (dot) dot.classList.toggle("is-live", Boolean(hfStatsState.live));
+  });
+}
+
+async function initHuggingFaceStats() {
+  renderHfStats();
+
+  const statusEl = document.getElementById("hf-stats-status");
+  const apiUrl = `https://huggingface.co/api/models?author=${encodeURIComponent(
+    SITE_CONFIG.hfAuthor
+  )}&expand[]=downloads&expand[]=downloadsAllTime`;
+
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+
+  try {
+    const response = await fetch(apiUrl, {
+      method: "GET",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      headers: { Accept: "application/json" },
+      signal: controller ? controller.signal : undefined
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const models = await response.json();
+    if (!Array.isArray(models) || !models.length) {
+      throw new Error("Empty model list");
+    }
+
+    const byId = new Map();
+    const allCathy = { month: 0, total: 0 };
+
+    models.forEach((m) => {
+      if (!m || typeof m.id !== "string") return;
+      const month = typeof m.downloads === "number" ? m.downloads : 0;
+      const total = typeof m.downloadsAllTime === "number" ? m.downloadsAllTime : month;
+      byId.set(m.id, { month, total });
+
+      if (m.id.startsWith(`${SITE_CONFIG.hfAuthor}/Cathy-AMDEC`)) {
+        allCathy.month += month;
+        allCathy.total += total;
+      }
+    });
+
+    const pick = (repoId, fallback) => byId.get(repoId) || fallback;
+    const v2Q4 = pick(SITE_CONFIG.hfRepos.v2Q4, HF_STATS_FALLBACK.v2Q4);
+    const v2Fp16 = pick(SITE_CONFIG.hfRepos.v2Fp16, HF_STATS_FALLBACK.v2Fp16);
+    const v1Q4 = pick(SITE_CONFIG.hfRepos.v1Q4, HF_STATS_FALLBACK.v1Q4);
+    const v1Fp16 = pick(SITE_CONFIG.hfRepos.v1Fp16, HF_STATS_FALLBACK.v1Fp16);
+
+    const v2 = { month: v2Q4.month + v2Fp16.month, total: v2Q4.total + v2Fp16.total };
+    const v1 = { month: v1Q4.month + v1Fp16.month, total: v1Q4.total + v1Fp16.total };
+
+    hfStatsState = {
+      snapshotDate: HF_STATS_FALLBACK.snapshotDate,
+      v2Q4,
+      v2Fp16,
+      v1Q4,
+      v1Fp16,
+      v2,
+      v1,
+      allCathy: allCathy.total > 0 ? allCathy : { month: v1.month + v2.month, total: v1.total + v2.total },
+      live: true
+    };
+
+    renderHfStats();
+    if (statusEl) {
+      statusEl.textContent = "Synchronisé en direct via Hugging Face (total & 30 j.)";
+    }
+  } catch {
+    if (statusEl) {
+      statusEl.textContent = `Dernier relevé Hugging Face du ${HF_STATS_FALLBACK.snapshotDate} (cumulé & 30 j.)`;
+    }
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
@@ -306,23 +571,33 @@ function initFormatSwitcher() {
   const elRam = document.getElementById("spec-ram");
   const elUsage = document.getElementById("spec-usage");
   const elNote = document.getElementById("spec-note");
+  const elHfLink = document.getElementById("model-hf-link");
   if (!buttons.length || !elSize) return;
 
   function selectFormat(fmt) {
     const spec = FORMAT_SPECS[fmt];
     if (!spec) return;
 
+    activeFormat = fmt;
     elSize.textContent = spec.size;
     elVram.textContent = spec.vram;
     elRam.textContent = spec.ram;
     elUsage.textContent = spec.usage;
     elNote.textContent = spec.note;
 
+    if (elHfLink && SITE_CONFIG.hfLinks[spec.hfKey]) {
+      elHfLink.setAttribute("href", SITE_CONFIG.hfLinks[spec.hfKey]);
+      elHfLink.dataset.hfLink = spec.hfKey;
+      elHfLink.textContent = spec.hfLabel;
+    }
+
     buttons.forEach((btn) => {
       const active = btn.dataset.format === fmt;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+
+    renderHfStats();
   }
 
   buttons.forEach((btn) => {
@@ -355,17 +630,17 @@ function initHardwareChecker() {
         badge = "Q4 POSSIBLE (HYBRIDE)";
         headline = "Ça tourne en Q4 avec 8 Go de VRAM !";
         text =
-          "Avec 8 Go de VRAM (+ 16 Go de RAM système), Cathy-AMDEC-12B-v1 en Q4 fonctionne bien avec LM Studio ou Ollama en partageant une petite partie avec la RAM.";
+          "Avec 8 Go de VRAM (+ 16 Go de RAM système), Cathy-AMDEC-12B-v2 en Q4 fonctionne bien avec LM Studio ou Ollama en partageant une petite partie avec la RAM.";
       } else if (memory === "16") {
         badge = "Q4 OPTIMAL & FLUIDE";
         headline = "Configuration idéale pour la version Q4.";
         text =
-          "Avec 12 à 16 Go de VRAM, le modèle Q4 (~7,5 Go) tient entièrement en carte graphique : réponses rapides et confortables, 100 % hors-ligne.";
+          "Avec 12 à 24 Go de VRAM, Cathy-AMDEC-12B-v2 en Q4 (~7,5 Go) tient entièrement en carte graphique : réponses rapides et confortables, 100 % hors-ligne.";
       } else {
         badge = "Q4 ET 16 BITS COMPATIBLES";
         headline = "Votre machine peut lancer la version 16 bits !";
         text =
-          "Avec 32 Go+ de VRAM, vous pouvez charger Cathy-AMDEC-12B-v1 en 16 bits (~24,5 Go) à précision maximale, ou profiter d'une vitesse éclair en Q4.";
+          "Avec 32 Go+ de VRAM, vous pouvez charger Cathy-AMDEC-12B-v2 en 16 bits (~24,5 Go) à précision maximale, ou profiter d'une vitesse éclair en Q4.";
       }
     } else if (machine === "mac") {
       if (memory === "8") {
@@ -377,7 +652,7 @@ function initHardwareChecker() {
         badge = "Q4 OPTIMAL SUR MAC";
         headline = "Très fluide en Q4 sur Mac Apple Silicon 16 Go+.";
         text =
-          "Les puces M1/M2/M3/M4 avec 16 à 24 Go de mémoire unifiée font tourner Cathy-AMDEC-12B-v1 en Q4 sans effort via LM Studio ou Ollama.";
+          "Les puces M1/M2/M3/M4 avec 16 à 24 Go de mémoire unifiée font tourner Cathy-AMDEC-12B-v2 en Q4 sans effort via LM Studio ou Ollama.";
       } else {
         badge = "Q4 & 16 BITS COMPATIBLES";
         headline = "Votre Mac supporte même la version 16 bits !";
@@ -394,7 +669,7 @@ function initHardwareChecker() {
         badge = "Q4 SUR CPU (PLUS LENT)";
         headline = "Possible en Q4 sur processeur (sans carte graphique).";
         text =
-          "Avec 16 Go de RAM, Cathy Q4 tourne localement via Ollama ou LM Studio. La génération sera plus lente que sur GPU, mais 100 % fonctionnelle et gratuite.";
+          "Avec 16 Go de RAM, Cathy v2 Q4 tourne localement via Ollama ou LM Studio. La génération sera plus lente que sur GPU, mais 100 % fonctionnelle et gratuite.";
       } else {
         badge = "Q4 CONFORTABLE SUR CPU";
         headline = "Bonne marge en Q4 sur CPU (32 Go+ RAM).";
@@ -411,7 +686,11 @@ function initHardwareChecker() {
   machineBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       machine = btn.dataset.machine;
-      machineBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      machineBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       updateResult();
     });
   });
@@ -419,7 +698,11 @@ function initHardwareChecker() {
   memBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       memory = btn.dataset.memory;
-      memBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      memBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       updateResult();
     });
   });
@@ -511,8 +794,14 @@ function initUpdatesGrid() {
       hasOverflow && !isExpanded ? items.slice(0, UPDATES_DEFAULT_LIMIT) : items;
 
     grid.innerHTML = visibleItems
-      .map(
-        (item) => `
+      .map((item) => {
+        const isExternal = item.linkHref.startsWith("http");
+        const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const preset = item.presetDomain
+          ? ` data-preset-domain="${item.presetDomain.replace(/"/g, "&quot;")}"`
+          : "";
+        const arrow = isExternal ? "↗" : "→";
+        return `
       <article class="update-card">
         <div>
           <div class="update-card__meta">
@@ -524,10 +813,10 @@ function initUpdatesGrid() {
         </div>
         <div class="update-card__foot">
           <span>${item.tag}</span>
-          <a class="update-link" href="${item.linkHref}">${item.linkLabel} →</a>
+          <a class="update-link" href="${item.linkHref}"${attrs}${preset}>${item.linkLabel} ${arrow}</a>
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
 
     if (!moreWrap) return;
@@ -558,6 +847,20 @@ function initUpdatesGrid() {
   }
 }
 
+function initDomainPresetLinks() {
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-preset-domain]");
+    if (!trigger) return;
+    const select = document.getElementById("contrib-domain");
+    if (!select) return;
+    const value = trigger.dataset.presetDomain;
+    const exists = Array.from(select.options).some((opt) => opt.value === value);
+    if (exists) {
+      select.value = value;
+    }
+  });
+}
+
 function initContributionForm() {
   const form = document.getElementById("contribute-form");
   const feedback = document.getElementById("form-feedback");
@@ -570,7 +873,7 @@ function initContributionForm() {
     const details = document.getElementById("contrib-details").value.trim();
 
     const summary = [
-      `Bonjour l'équipe Cathy AI,`,
+      `Bonjour l'équipe Upsie AI,`,
       ``,
       `Je souhaite contribuer ou proposer une ressource pour l'entraînement :`,
       `- Nom / Organisation : ${name || "Anonyme"}`,
@@ -581,7 +884,7 @@ function initContributionForm() {
     ].join("\n");
 
     const mailto = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-      `[Contribution Cathy AI] ${domain}`
+      `[Contribution Upsie AI] ${domain}`
     )}&body=${encodeURIComponent(summary)}`;
 
     feedback.innerHTML = `

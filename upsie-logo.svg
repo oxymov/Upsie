@@ -1,11 +1,11 @@
-<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_6_2203)">
-<path d="M13 40H40V106H54V120H106V106H120V53H147V119H133V133H119V147H41V133H27V119H13V40Z" fill="#F87572"/>
-<path d="M147 13H120V40H147V13Z" fill="#F87572"/>
-</g>
-<defs>
-<clipPath id="clip0_6_2203">
-<rect width="160" height="160" fill="white"/>
-</clipPath>
-</defs>
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <rect width="180" height="180" fill="#1D1E2C"/>
+  <g transform="translate(43 43)" fill="#0A0B12">
+    <path d="M0 20H20V70H30V80H70V70H80V30H100V80H90V90H80V100H20V90H10V80H0V20Z"/>
+    <rect x="80" y="0" width="20" height="20"/>
+  </g>
+  <g transform="translate(37 37)" fill="#F87572">
+    <path d="M0 20H20V70H30V80H70V70H80V30H100V80H90V90H80V100H20V90H10V80H0V20Z"/>
+    <rect x="80" y="0" width="20" height="20"/>
+  </g>
 </svg>

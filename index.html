@@ -4,39 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Upsie dev — IA industrielle Open Weight &amp; AMDEC (Cathy 12B)</title>
+  <!-- SEO principal -->
+  <title>Upsie dev — IA industrielle Open Weight &amp; AMDEC (Cathy 12B v2)</title>
   <meta
     name="description"
-    content="Projet non lucratif d'IA industrielle Open Weight. Testez et hébergez Cathy-AMDEC-12B-v1 gratuitement en local pour vos AMDEC, sans collecte de données."
+    content="Projet non lucratif d'IA industrielle Open Weight. Découvrez Cathy-AMDEC-12B-v2 (dataset +140 %, Apache 2.0) gratuitement en local, et notre futur modèle USO dédié au choix des matériaux."
   />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#F28482" />
+  <meta name="theme-color" content="#1D1E2C" />
   <link rel="canonical" href="https://upsie.dev/" />
-  
-  <link rel="icon" type="image/svg+xml" href="/upsie-logo.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/upsie-logo.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/upsie-logo.png" />
 
+  <!-- Logo Upsie pour Google (multiples de 48 px), navigateurs et mobile -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="upsie-logo.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Open Graph (LinkedIn, Discord, Slack...) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="Upsie AI" />
   <meta property="og:url" content="https://upsie.dev/" />
-  <meta property="og:title" content="Upsie AI — IA industrielle Open Weight &amp; AMDEC" />
+  <meta property="og:title" content="Upsie AI — Cathy-AMDEC-12B-v2 &amp; IA industrielle locale" />
   <meta
     property="og:description"
-    content="Projet collaboratif non lucratif d'IA industrielle. Téléchargez et hébergez Cathy-AMDEC-12B-v1 gratuitement en local, sans collecte de données."
+    content="Nouvelle version Cathy-AMDEC-12B-v2 disponible gratuitement en local (dataset +140 %, 83/100 sur les tableaux AMDEC exploitables). Et bientôt : USO v1 pour le choix des matériaux."
   />
-  <meta property="og:image" content="https://upsie.dev/upsie-logo.png" />
-  <meta property="og:image:alt" content="Logo Upsie AI" />
+  <meta property="og:image" content="https://upsie.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Upsie AI — Cathy-AMDEC-12B-v2, IA industrielle Open Weight 100 % locale" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Upsie AI — IA industrielle Open Weight &amp; AMDEC" />
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Upsie AI — Cathy-AMDEC-12B-v2 &amp; IA industrielle locale" />
   <meta
     name="twitter:description"
-    content="IA industrielle gratuite, locale et Open Weight. Hébergez Cathy-AMDEC-12B-v1 chez vous pour vos analyses AMDEC, sans collecte de données."
+    content="IA industrielle gratuite, locale et Open Weight. Cathy-AMDEC-12B-v2 est disponible sur Hugging Face (Apache 2.0), et USO v1 (choix des matériaux) arrive bientôt."
   />
-  <meta name="twitter:image" content="https://upsie.dev/assets/upsie-logo.png" />
+  <meta name="twitter:image" content="https://upsie.dev/og-image.png" />
 
+  <!-- Données structurées Google -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -46,7 +57,7 @@
           "@id": "https://upsie.dev/#website",
           "url": "https://upsie.dev/",
           "name": "Upsie AI",
-          "alternateName": ["Upsie", "upsie.dev", "Cathy AI"],
+          "alternateName": ["Upsie", "Upsie dev", "upsie.dev", "Cathy AI"],
           "inLanguage": "fr-FR"
         },
         {
@@ -57,22 +68,29 @@
           "email": "contact@upsie.dev",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://upsie.dev/assets/upsie-logo.png"
+            "url": "https://upsie.dev/upsie-logo.png",
+            "width": 512,
+            "height": 512
           },
           "sameAs": [
+            "https://huggingface.co/Jeandl",
+            "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2",
+            "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF",
             "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1",
             "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
           ]
         },
         {
           "@type": "SoftwareApplication",
-          "name": "Cathy-AMDEC-12B-v1",
+          "name": "Cathy-AMDEC-12B-v2",
+          "softwareVersion": "2.0",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Windows, macOS, Linux",
           "isAccessibleForFree": true,
-          "description": "Modèle d'IA Open Weight de 12 milliards de paramètres dédié à l'analyse AMDEC et aux données industrielles, hébergeable localement sans collecte de données.",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0",
+          "description": "Modèle d'IA Open Weight de 12 milliards de paramètres (base Mistral-Nemo-12B) dédié aux tableaux AMDEC exploitables et aux données industrielles, hébergeable localement sans collecte de données.",
           "url": "https://upsie.dev/#modele",
-          "downloadUrl": "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF",
+          "downloadUrl": "https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -86,6 +104,7 @@
     }
   </script>
 
+  <!-- Chargement non bloquant des polices -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -112,8 +131,8 @@
     <div class="container navbar__inner">
       <a href="#accueil" class="brand" aria-label="Upsie AI Accueil">
         <img
-          src="assets/logo-tight.png"
-          alt="Logo pixel chien Cathy AI"
+          src="logo-tight.png"
+          alt="Logo pixel chien Upsie AI"
           class="brand__logo pixel-art"
           data-logo-fallback
           width="36"
@@ -125,7 +144,7 @@
 
       <nav aria-label="Navigation principale">
         <ul class="nav-links">
-          <li><a href="#modele">Modèle</a></li>
+          <li><a href="#modele">Modèles</a></li>
           <li><a href="#guide">Guide</a></li>
           <li><a href="#contribuer">Contribuer</a></li>
           <li><a href="#actualites">Projets &amp; Updates</a></li>
@@ -134,7 +153,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#guide" class="btn btn--primary btn--sm">Tester Cathy</a>
+        <a href="#guide" class="btn btn--primary btn--sm">Tester Cathy v2</a>
         <button
           type="button"
           class="nav-toggle"
@@ -154,13 +173,14 @@
 
     <div class="mobile-menu" id="mobile-menu">
       <ul class="mobile-menu__links">
-        <li><a href="#modele">Cathy-AMDEC-12B-v1</a></li>
+        <li><a href="#modele">Cathy-AMDEC-12B-v2</a></li>
+        <li><a href="#modeles-a-venir">À venir — USO v1 (Matériaux)</a></li>
         <li><a href="#guide">Guide Hugging Face</a></li>
         <li><a href="#contribuer">Contribuer des données</a></li>
         <li><a href="#actualites">Projets &amp; Updates</a></li>
         <li><a href="#faq">FAQ — Open Weight vs Open Source</a></li>
       </ul>
-      <a href="#guide" class="btn btn--primary" style="width: 100%;">Installer gratuitement</a>
+      <a href="#guide" class="btn btn--primary" style="width: 100%;">Installer Cathy v2 gratuitement</a>
     </div>
   </header>
 
@@ -168,17 +188,20 @@
     <section class="hero" id="accueil">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <div class="eyebrow">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <rect x="3" y="3" width="2" height="3" />
-              <rect x="6" y="1" width="2" height="3" />
-              <rect x="9" y="1" width="2" height="3" />
-              <rect x="12" y="3" width="2" height="3" />
-              <rect x="5" y="7" width="7" height="5" />
-              <rect x="4" y="9" width="9" height="4" />
-              <rect x="6" y="13" width="5" height="2" />
-            </svg>
-            IA COLLABORATIVE • BUT NON LUCRATIF
+          <div class="eyebrow-row">
+            <div class="eyebrow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="3" width="2" height="3" />
+                <rect x="6" y="1" width="2" height="3" />
+                <rect x="9" y="1" width="2" height="3" />
+                <rect x="12" y="3" width="2" height="3" />
+                <rect x="5" y="7" width="7" height="5" />
+                <rect x="4" y="9" width="9" height="4" />
+                <rect x="6" y="13" width="5" height="2" />
+              </svg>
+              IA COLLABORATIVE • BUT NON LUCRATIF
+            </div>
+            <span class="v-pill">NOUVEAU : CATHY V2</span>
           </div>
 
           <h1 class="hero__title">
@@ -186,15 +209,14 @@
           </h1>
 
           <p class="hero__subtitle">
-            Découvrez nos modèles dédiés aux ressources de données industrielles, testez-les et
-            hébergez-les gratuitement chez vous. <strong>Nous ne collectons rien</strong> : vos
-            conversations restent sur votre machine. Participez en partageant vos bases pour
-            construire un modèle entraîné à vos besoins — vos données ne sont ni publiques ni
-            divulguées.
+            Découvrez <strong>Cathy-AMDEC-12B-v2</strong> (nouvelle version entraînée sur un dataset
+            <strong>+140 %</strong> plus riche) et nos modèles à venir, à tester et héberger
+            gratuitement chez vous. <strong>Nous ne collectons rien</strong> : vos conversations
+            restent sur votre machine, et vos bases contribuées ne sont ni publiques ni divulguées.
           </p>
 
           <div class="hero__actions">
-            <a href="#modele" class="btn btn--primary">Découvrir Cathy-AMDEC-12B-v1</a>
+            <a href="#modele" class="btn btn--primary">Découvrir Cathy-AMDEC v2</a>
             <a href="#contribuer" class="btn btn--secondary">Contribuer au projet</a>
           </div>
 
@@ -234,10 +256,15 @@
               <span>100 % gratuit &amp; non lucratif</span>
             </div>
           </div>
+
+          <a href="#modeles-a-venir" class="hero__upcoming-link">
+            <span class="hero__upcoming-tag">À VENIR</span>
+            <span>USO&nbsp;v1 — Nouveau modèle pour le choix des matériaux&nbsp;→</span>
+          </a>
         </div>
 
         <div class="hero-stage">
-          <div class="hero-card" aria-label="Aperçu du modèle Cathy-AMDEC-12B-v1 en local">
+          <div class="hero-card" aria-label="Aperçu du modèle Cathy-AMDEC-12B-v2 en local">
             <div class="hero-card__bar">
               <div class="hero-card__dots" aria-hidden="true">
                 <span class="pixel-dot pixel-dot--coral"></span>
@@ -250,8 +277,8 @@
             <div class="hero-card__top">
               <div class="mascot-frame">
                 <img
-                  src="assets/logo-tight.png"
-                  alt="Mascotte chien Cathy AI en pixel art"
+                  src="logo-tight.png"
+                  alt="Mascotte chien Upsie AI en pixel art"
                   class="pixel-art"
                   data-logo-fallback
                   width="64"
@@ -259,10 +286,10 @@
                 />
               </div>
               <div class="hero-card__meta">
-                <h2>Cathy-AMDEC-12B-v1</h2>
+                <h2>Cathy-AMDEC-12B-v2<span class="v-pill v-pill--inline">V2</span></h2>
                 <p>
-                  Votre chien de garde industriel : un modèle Open Weight 12B entraîné pour l'analyse
-                  AMDEC, disponible en 16 bits et Q4 sur Hugging Face.
+                  Base Mistral-Nemo 12B • Licence Apache 2.0 • Tableaux AMDEC structurés avec
+                  cotation G/F/D et calcul IPR, en Q4 (~7,5 Go) et 16 bits.
                 </p>
               </div>
             </div>
@@ -270,30 +297,66 @@
             <div class="hero-card__demo">
               <div class="demo-prompt">
                 <span class="demo-label">EXEMPLE DE QUESTION LOCALE</span>
-                <span id="demo-prompt-text">AMDEC rapide : joint d'étanchéité sur pompe hydraulique haute pression.</span>
+                <span id="demo-prompt-text">AMDEC structurée : système de freinage d'urgence d'un véhicule électrique (ISO 26262).</span>
               </div>
 
               <div class="demo-output" id="demo-output" aria-live="polite">
-                <div class="demo-output__row"><span class="demo-key">Mode de défaillance :</span> Fuite externe au niveau du joint torique</div>
-                <div class="demo-output__row"><span class="demo-key">Cause probable :</span> Usure thermique ou surpression transitoire</div>
-                <div class="demo-output__row"><span class="demo-key">Effet système :</span> Chute de pression, arrêt ligne et risque glissade</div>
-                <div class="demo-output__row"><span class="demo-key">Action préventive :</span> Contrôle pression + remplacement préventif 2 000 h</div>
+                <div class="demo-entry">
+                  <div class="demo-entry__top">
+                    <span class="demo-entry__name">Actionneur hydraulique</span>
+                    <span class="demo-entry__scores">G9 · F3 · D4 <span class="demo-ipr demo-ipr--high">IPR 108</span></span>
+                  </div>
+                  <div class="demo-entry__detail">Fuite liquide / perte d'étanchéité → Rupture joint torique</div>
+                </div>
+                <div class="demo-entry">
+                  <div class="demo-entry__top">
+                    <span class="demo-entry__name">Électrovanne de régulation</span>
+                    <span class="demo-entry__scores">G9 · F2 · D4 <span class="demo-ipr demo-ipr--mid">IPR 72</span></span>
+                  </div>
+                  <div class="demo-entry__detail">Blocage en position ouverte → Contamination fluide / bobine</div>
+                </div>
+                <div class="demo-entry">
+                  <div class="demo-entry__top">
+                    <span class="demo-entry__name">Capteur de pression</span>
+                    <span class="demo-entry__scores">G7 · F2 · D3 <span class="demo-ipr">IPR 42</span></span>
+                  </div>
+                  <div class="demo-entry__detail">Dérive du signal analogique → Vieillissement / décalage</div>
+                </div>
+                <div class="demo-diag">▲ Diagnostic : 1 risque critique (IPR &gt; 100) • 2 modérés</div>
               </div>
 
               <div class="demo-controls">
                 <div class="demo-pills" role="group" aria-label="Choisir un exemple AMDEC">
-                  <button type="button" class="demo-chip is-active" data-demo="pompe">
+                  <button type="button" class="demo-chip is-active" data-demo="freinage" aria-pressed="true">
+                    Freinage urgence
+                  </button>
+                  <button type="button" class="demo-chip" data-demo="pompe" aria-pressed="false">
                     Pompe hydraulique
                   </button>
-                  <button type="button" class="demo-chip" data-demo="soudure">
+                  <button type="button" class="demo-chip" data-demo="soudure" aria-pressed="false">
                     Soudure robotisée
-                  </button>
-                  <button type="button" class="demo-chip" data-demo="capteur">
-                    Capteur four
                   </button>
                 </div>
                 <span class="demo-privacy-note">Aperçu simulé</span>
               </div>
+            </div>
+
+            <div class="hero-card__stats">
+              <span class="hero-card__stats-main">
+                <span class="live-dot" id="hero-live-dot" aria-hidden="true"></span>
+                <span><strong id="hero-hf-total">2 101</strong> téléchargements</span>
+                <span class="hero-card__stats-sep" aria-hidden="true">•</span>
+                <span>dont <strong id="hero-hf-v2">524</strong> v2</span>
+              </span>
+              <a
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF"
+                data-hf-link="q4"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-card__stats-link"
+              >
+                Hugging Face&nbsp;↗
+              </a>
             </div>
           </div>
         </div>
@@ -302,8 +365,7 @@
 
     <div class="pixel-ribbon-wrap">
       <img
-        src="assets/grosdodo.svg"
-        onerror="if(!this.dataset.f){this.dataset.f=1;this.src='grosdodo.svg';}"
+        src="grosdodo.svg"
         alt=""
         aria-hidden="true"
         class="ribbon-mascot pixel-art"
@@ -327,13 +389,14 @@
     <section class="section section--surface" id="modele">
       <div class="container">
         <div class="section-header">
-          <div class="eyebrow">MODÈLE DISPONIBLE • HUGGING FACE</div>
-          <h2 class="section-title">Cathy-AMDEC-12B-v1 : quel PC faut-il pour la lancer ?</h2>
+          <div class="eyebrow">NOUVEAU • MODÈLE DISPONIBLE • HUGGING FACE</div>
+          <h2 class="section-title">Cathy-AMDEC-12B-v2 : plus structurée, toujours 100 % locale</h2>
           <p class="section-lead">
-            Un modèle 12 milliards de paramètres conçu pour les analyses AMDEC et les données
-            industrielles. Choisissez simplement le format adapté à votre ordinateur :
-            <strong>Q4</strong> pour un PC ou Mac courant, ou <strong>16 bits</strong> pour un
-            serveur dédié.
+            Notre nouvelle version 12B (base <strong>Mistral-Nemo-12B</strong>, licence
+            <strong>Apache 2.0</strong>) bénéficie d'un dataset d'entraînement augmenté de
+            <strong>+140 %</strong> pour produire des tableaux AMDEC complets et exploitables.
+            Choisissez le format <strong>Q4</strong> pour un PC ou Mac courant, ou
+            <strong>16 bits</strong> pour un serveur dédié.
           </p>
         </div>
 
@@ -341,23 +404,58 @@
           <div class="card">
             <div class="model-head">
               <div>
-                <h3 class="model-name">Cathy-AMDEC-12B-v1</h3>
+                <h3 class="model-name">Cathy-AMDEC-12B-v2</h3>
                 <div class="model-badges">
+                  <span class="badge badge--mint">V2 • +140 % dataset</span>
                   <span class="badge badge--coral">12B paramètres</span>
                   <span class="badge badge--ink">Open Weight</span>
-                  <span class="badge">Hébergement gratuit</span>
+                  <span class="badge">Apache 2.0</span>
                 </div>
               </div>
               <a
                 id="model-hf-link"
-                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF"
                 data-hf-link="q4"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--secondary btn--sm"
               >
-                Voir la Q4 sur Hugging Face ↗
+                Voir la v2 Q4 sur Hugging Face&nbsp;↗
               </a>
+            </div>
+
+            <div class="hf-stats" aria-label="Statistiques de téléchargements Hugging Face">
+              <div class="hf-stats__grid">
+                <div class="hf-stat hf-stat--accent">
+                  <span class="hf-stat__label" id="hf-stat-fmt-label">V2 • Q4 GGUF</span>
+                  <span class="hf-stat__value" id="hf-stat-fmt-total">433</span>
+                  <span class="hf-stat__sub" id="hf-stat-fmt-month">433 sur 30 jours</span>
+                </div>
+                <div class="hf-stat">
+                  <span class="hf-stat__label">V2 • Tous formats</span>
+                  <span class="hf-stat__value" id="hf-stat-v2-total">524</span>
+                  <span class="hf-stat__sub" id="hf-stat-v2-month">524 sur 30 jours</span>
+                </div>
+                <div class="hf-stat">
+                  <span class="hf-stat__label">Total Cathy (v1 + v2)</span>
+                  <span class="hf-stat__value" id="hf-stat-all-total">2 101</span>
+                  <span class="hf-stat__sub" id="hf-stat-all-month">2 101 sur 30 jours</span>
+                </div>
+              </div>
+              <div class="hf-stats__bar">
+                <span class="hf-stats__status">
+                  <span class="live-dot" id="hf-live-dot" aria-hidden="true"></span>
+                  <span id="hf-stats-status">Téléchargements Hugging Face (total &amp; 30 j.)</span>
+                </span>
+                <a
+                  href="https://huggingface.co/Jeandl"
+                  data-hf-link="profile"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Tous les dépôts ↗
+                </a>
+              </div>
             </div>
 
             <div class="format-switch" role="group" aria-label="Comparer les formats Q4 et 16 bits">
@@ -366,7 +464,7 @@
                   <span>Version Q4 (4 bits)</span>
                   <span class="format-btn__pill">POUR TOUS</span>
                 </div>
-                <div class="format-btn__sub">Léger, rapide, format GGUF (~7,5 Go)</div>
+                <div class="format-btn__sub">Léger, rapide, format GGUF Q4_K_M (~7,5 Go)</div>
               </button>
 
               <button type="button" class="format-btn" data-format="fp16" aria-pressed="false">
@@ -374,7 +472,7 @@
                   <span>Version 16 bits</span>
                   <span class="format-btn__pill">SERVEUR</span>
                 </div>
-                <div class="format-btn__sub">Précision maximale BF16 / FP16 (~24,5 Go)</div>
+                <div class="format-btn__sub">Précision maximale BF16 / safetensors (~24,5 Go)</div>
               </button>
             </div>
 
@@ -400,6 +498,24 @@
             <p class="spec-note" id="spec-note">
               Recommandé pour 95 % des utilisateurs : quasi aucune perte de qualité pratique, fluide sur un PC équipé d'une carte graphique récente (ex. RTX 3060 12 Go / 4060 / 4070) ou sur un Mac Apple Silicon 16 Go.
             </p>
+
+            <div class="model-archive">
+              <span>Version précédente (v1 • <span id="hf-stat-v1-total">1 577</span> téléchargements) :</span>
+              <span class="model-archive__links">
+                <a
+                  href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+                  data-hf-link="v1-q4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >v1 Q4 GGUF ↗</a>
+                <a
+                  href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1"
+                  data-hf-link="v1-fp16"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >v1 16 bits ↗</a>
+              </span>
+            </div>
           </div>
 
           <div class="card card--soft">
@@ -410,7 +526,7 @@
                 <rect x="6" y="11" width="4" height="2" fill="#1D1E2C" />
                 <rect x="4" y="13" width="8" height="1" fill="#1D1E2C" />
               </svg>
-              Mon PC peut-il faire tourner Cathy ?
+              Mon PC peut-il faire tourner Cathy&nbsp;v2&nbsp;?
             </h3>
             <p class="checker-desc">
               Indiquez votre matériel en deux clics pour savoir quelle version télécharger.
@@ -418,14 +534,14 @@
 
             <div class="checker-group">
               <span class="checker-label">1. Type d'ordinateur</span>
-              <div class="checker-options">
-                <button type="button" class="checker-opt is-active" data-machine="gpu">
+              <div class="checker-options" role="group" aria-label="Type d'ordinateur">
+                <button type="button" class="checker-opt is-active" data-machine="gpu" aria-pressed="true">
                   PC + GPU NVIDIA
                 </button>
-                <button type="button" class="checker-opt" data-machine="mac">
+                <button type="button" class="checker-opt" data-machine="mac" aria-pressed="false">
                   Mac (M1–M4)
                 </button>
-                <button type="button" class="checker-opt" data-machine="cpu">
+                <button type="button" class="checker-opt" data-machine="cpu" aria-pressed="false">
                   PC sans GPU
                 </button>
               </div>
@@ -433,12 +549,12 @@
 
             <div class="checker-group">
               <span class="checker-label">2. Mémoire disponible (VRAM ou RAM)</span>
-              <div class="checker-options">
-                <button type="button" class="checker-opt" data-memory="8">8 Go</button>
-                <button type="button" class="checker-opt is-active" data-memory="16">
+              <div class="checker-options" role="group" aria-label="Mémoire disponible">
+                <button type="button" class="checker-opt" data-memory="8" aria-pressed="false">8 Go</button>
+                <button type="button" class="checker-opt is-active" data-memory="16" aria-pressed="true">
                   12 – 24 Go
                 </button>
-                <button type="button" class="checker-opt" data-memory="32">32 Go +</button>
+                <button type="button" class="checker-opt" data-memory="32" aria-pressed="false">32 Go +</button>
               </div>
             </div>
 
@@ -446,8 +562,248 @@
               <span class="checker-result__badge" id="checker-badge">Q4 OPTIMAL &amp; FLUIDE</span>
               <p class="checker-result__headline" id="checker-headline">Configuration idéale pour la version Q4.</p>
               <p class="checker-result__text" id="checker-text">
-                Avec 12 à 16 Go de VRAM, le modèle Q4 (~7,5 Go) tient entièrement en carte graphique : réponses rapides et confortables, 100 % hors-ligne.
+                Avec 12 à 24 Go de VRAM, Cathy-AMDEC-12B-v2 en Q4 (~7,5 Go) tient entièrement en carte graphique : réponses rapides et confortables, 100 % hors-ligne.
               </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card benchmark-card scroll-anchor" id="benchmark">
+          <div class="benchmark-head">
+            <div>
+              <div class="eyebrow">BENCHMARK INTERNE • ÉVALUÉ SUR 100</div>
+              <h3 class="benchmark-title">Ce qui change avec Cathy-AMDEC-v2</h3>
+            </div>
+            <div class="benchmark-kpis">
+              <span class="badge badge--mint">+140 % dataset</span>
+              <span class="badge badge--coral">83 / 100 tableaux exploitables</span>
+              <span class="badge">70 / 100 exploitation / moyen</span>
+            </div>
+          </div>
+
+          <div class="compare-wrap">
+            <table class="compare-table benchmark-table">
+              <thead>
+                <tr>
+                  <th>Critère (évalué sur 100)</th>
+                  <th>Mistral-NEMO-12B*</th>
+                  <th>Cathy-AMDEC-V1</th>
+                  <th class="is-highlight">Cathy-AMDEC-V2</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tableaux AMDEC exploitables <em>(format complet)</em></td>
+                  <td data-label="Mistral-NEMO*">
+                    <div class="bench-cell">
+                      <span class="bench-score">20</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 20%;"></span></span>
+                    </div>
+                  </td>
+                  <td data-label="Cathy V1">
+                    <div class="bench-cell">
+                      <span class="bench-score">0</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 0%;"></span></span>
+                    </div>
+                  </td>
+                  <td class="is-v2 is-best" data-label="Cathy V2">
+                    <div class="bench-cell">
+                      <span class="bench-score">83</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 83%;"></span></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Théorie et méthodologie AMDEC</td>
+                  <td class="is-best" data-label="Mistral-NEMO*">
+                    <div class="bench-cell">
+                      <span class="bench-score">70</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
+                    </div>
+                  </td>
+                  <td data-label="Cathy V1">
+                    <div class="bench-cell">
+                      <span class="bench-score">63</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 63%;"></span></span>
+                    </div>
+                  </td>
+                  <td class="is-v2" data-label="Cathy V2">
+                    <div class="bench-cell">
+                      <span class="bench-score">65</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 65%;"></span></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Suivi d'une grille imposée et calcul IPR</td>
+                  <td data-label="Mistral-NEMO*">
+                    <div class="bench-cell">
+                      <span class="bench-score">40</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
+                    </div>
+                  </td>
+                  <td data-label="Cathy V1">
+                    <div class="bench-cell">
+                      <span class="bench-score">5</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 5%;"></span></span>
+                    </div>
+                  </td>
+                  <td class="is-v2 is-best" data-label="Cathy V2">
+                    <div class="bench-cell">
+                      <span class="bench-score">55</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 55%;"></span></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>AMDEC Exploitation / Moyen</td>
+                  <td data-label="Mistral-NEMO*">
+                    <div class="bench-cell">
+                      <span class="bench-score">45</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
+                    </div>
+                  </td>
+                  <td data-label="Cathy V1">
+                    <div class="bench-cell">
+                      <span class="bench-score">30</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
+                    </div>
+                  </td>
+                  <td class="is-v2 is-best" data-label="Cathy V2">
+                    <div class="bench-cell">
+                      <span class="bench-score">70</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 70%;"></span></span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>AMDEC Produit neuf / Process</td>
+                  <td class="is-best" data-label="Mistral-NEMO*">
+                    <div class="bench-cell">
+                      <span class="bench-score">45</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 45%;"></span></span>
+                    </div>
+                  </td>
+                  <td data-label="Cathy V1">
+                    <div class="bench-cell">
+                      <span class="bench-score">40</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 40%;"></span></span>
+                    </div>
+                  </td>
+                  <td class="is-v2" data-label="Cathy V2">
+                    <div class="bench-cell">
+                      <span class="bench-score">30</span>
+                      <span class="bench-bar" aria-hidden="true"><span class="bench-bar__fill" style="--pct: 30%;"></span></span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="benchmark-note">
+            *Estimations pour Mistral-NEMO-12B (modèle de base). Les cases mises en avant indiquent
+            le meilleur score sur chaque ligne. La v2 fait un bond majeur sur les tableaux AMDEC
+            complets exploitables (0 → 83), le respect de grille avec calcul IPR (5 → 55) et
+            l'AMDEC Exploitation / Moyen (30 → 70). L'AMDEC Produit neuf / Process reste notre axe
+            d'amélioration prioritaire pour les prochaines itérations.
+          </p>
+        </div>
+
+        <div class="upcoming-block scroll-anchor" id="modeles-a-venir">
+          <div class="upcoming-header">
+            <div>
+              <div class="eyebrow">LA SUITE • MODÈLES À VENIR</div>
+              <h3>Un nouveau modèle en préparation : USO v1</h3>
+            </div>
+            <p>
+              Après Cathy-AMDEC, la famille Upsie AI s'agrandit pour couvrir d'autres décisions
+              industrielles clés — toujours en Open Weight, gratuit et 100 % local.
+            </p>
+          </div>
+
+          <div class="upcoming-grid">
+            <article class="uso-card">
+              <div>
+                <div class="uso-card__meta">
+                  <span class="status-tag status-tag--new">EN PRÉPARATION • V1</span>
+                  <span class="uso-card__kicker">NOUVEAU MODÈLE • MATÉRIAUX</span>
+                </div>
+                <h4 class="uso-card__title">USO <span class="badge badge--coral">v1 bientôt</span></h4>
+                <p class="uso-card__subtitle">Aide au choix des matériaux sur bases de données actives</p>
+                <p class="uso-card__desc">
+                  <strong>USO</strong> est un nouveau modèle en cours de préparation dédié à la
+                  sélection des matériaux. Il s'appuie sur des <strong>bases de données actives</strong>
+                  et prend en compte <strong>des milliers de combinaisons</strong> croisant de
+                  <strong>nombreuses propriétés</strong> pour aider à identifier le bon matériau
+                  selon vos contraintes industrielles.
+                </p>
+
+                <div class="uso-specs">
+                  <div class="uso-spec">
+                    <strong>Bases actives</strong>
+                    <span>Connecté à des référentiels matériaux structurés</span>
+                  </div>
+                  <div class="uso-spec">
+                    <strong>Milliers de combinaisons</strong>
+                    <span>Croisement rapide de multiples pistes possibles</span>
+                  </div>
+                  <div class="uso-spec">
+                    <strong>Multi-propriétés</strong>
+                    <span>Prise en compte simultanée de nombreux critères</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="uso-card__actions">
+                <a
+                  href="#contribuer"
+                  class="btn btn--dark-coral btn--sm"
+                  data-preset-domain="Choix des matériaux (USO v1)"
+                >
+                  Contribuer des données matériaux
+                </a>
+                <a href="#actualites" class="uso-card__link">Suivre la feuille de route →</a>
+              </div>
+            </article>
+
+            <div class="card roadmap-card">
+              <div>
+                <p class="roadmap-card__label">AUTRES MODÈLES EN VUE</p>
+                <ul class="roadmap-list">
+                  <li class="roadmap-item">
+                    <div class="roadmap-item__head">
+                      <strong>Cathy-AMDEC v2.x</strong>
+                      <span class="status-tag status-tag--progress">EN COURS</span>
+                    </div>
+                    <p>
+                      Renforcement ciblé de l'AMDEC Produit neuf / Process et de la théorie suite
+                      aux résultats du benchmark v2.
+                    </p>
+                  </li>
+                  <li class="roadmap-item">
+                    <div class="roadmap-item__head">
+                      <strong>Cathy-Qualité &amp; 8D</strong>
+                      <span class="status-tag status-tag--soon">À VENIR</span>
+                    </div>
+                    <p>
+                      Rapports 8D, analyses causes racines (5 Pourquoi, Ishikawa) et retours
+                      d'expérience qualité en usine.
+                    </p>
+                  </li>
+                  <li class="roadmap-item">
+                    <div class="roadmap-item__head">
+                      <strong>Prochains domaines</strong>
+                      <span class="status-tag status-tag--soon">EXPLORATION</span>
+                    </div>
+                    <p>
+                      Maintenance préventive, HAZOP, métrologie ou logistique : priorisés selon vos
+                      besoins et contributions.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+              <a href="#contribuer" class="update-link">Proposer un modèle ou un domaine →</a>
             </div>
           </div>
         </div>
@@ -458,7 +814,7 @@
       <div class="container">
         <div class="section-header">
           <div class="eyebrow">GUIDE DE DÉMARRAGE RAPIDE</div>
-          <h2 class="section-title">Récupérer et utiliser Cathy depuis Hugging Face</h2>
+          <h2 class="section-title">Récupérer et utiliser Cathy v2 depuis Hugging Face</h2>
           <p class="section-lead">
             En quelques minutes, le modèle tourne directement sur votre ordinateur. Une fois
             téléchargé, vous pouvez même couper le Wi-Fi : tout reste chez vous.
@@ -500,11 +856,11 @@
 
             <div class="step-card">
               <div class="step-card__num">02</div>
-              <h3>Cherchez Cathy sur Hugging Face</h3>
+              <h3>Cherchez Cathy v2 sur Hugging Face</h3>
               <p>
                 Dans la barre de recherche de LM Studio, tapez
-                <strong>Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF</strong> puis téléchargez la variante
-                <strong>Q4_K_M</strong> (~7,5 Go) adaptée à la majorité des PC et Mac.
+                <strong>Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF</strong> puis téléchargez le fichier
+                <strong>Q4_K_M</strong> (~7,5 Go) adapté à la majorité des PC et Mac.
               </p>
             </div>
 
@@ -520,10 +876,10 @@
 
           <div class="code-block">
             <div class="code-block__head">
-              <span class="code-block__lang">OLLAMA • INSTALLEZ OLLAMA.COM PUIS LANCEZ (Q4)</span>
+              <span class="code-block__lang">OLLAMA • INSTALLEZ OLLAMA.COM PUIS LANCEZ (V2 Q4)</span>
               <button type="button" class="copy-btn" data-copy-target="code-ollama">Copier</button>
             </div>
-            <pre><code id="code-ollama">ollama run <span class="code-accent">hf.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF</span></code></pre>
+            <pre><code id="code-ollama">ollama run <span class="code-accent">hf.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF</span></code></pre>
           </div>
         </div>
 
@@ -560,14 +916,14 @@
 
           <div class="code-block">
             <div class="code-block__head">
-              <span class="code-block__lang">PYTHON • CHARGER CATHY-AMDEC-12B-V1 (16 BITS)</span>
+              <span class="code-block__lang">PYTHON • CHARGER CATHY-AMDEC-12B-V2 (16 BITS)</span>
               <button type="button" class="copy-btn" data-copy-target="code-python">Copier</button>
             </div>
             <pre><code id="code-python"><span class="code-comment"># pip install torch transformers accelerate</span>
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-model_id = <span class="code-accent">"Jeandl/Cathy-AMDEC-12B-v1"</span>
+model_id = <span class="code-accent">"Jeandl/Cathy-AMDEC-12B-v2"</span>
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(
     model_id,
@@ -575,32 +931,47 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto"
 )</code></pre>
           </div>
+
+          <div class="code-block">
+            <div class="code-block__head">
+              <span class="code-block__lang">LLAMA.CPP • LANCER CATHY-AMDEC-12B-V2 (Q4 GGUF)</span>
+              <button type="button" class="copy-btn" data-copy-target="code-llamacpp">Copier</button>
+            </div>
+            <pre><code id="code-llamacpp">llama-cli --hf-repo <span class="code-accent">Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF</span> \
+  --hf-file cathy-amdec-12b-v2-q4_k_m.gguf \
+  -p <span class="code-accent">"Génère un tableau AMDEC pour une pompe hydraulique haute pression."</span></code></pre>
+          </div>
         </div>
 
         <div class="hf-callout">
           <div class="hf-callout__text">
-            <strong>Prêt à récupérer Cathy-AMDEC-12B-v1 ?</strong>
-            <span>Téléchargez les poids Q4 (PC / Mac) ou 16 bits (serveur) gratuitement sur Hugging Face.</span>
+            <strong>Prêt à récupérer Cathy-AMDEC-12B-v2&nbsp;?</strong>
+            <span>Téléchargez les poids v2 Q4 (PC / Mac) ou 16 bits (serveur) gratuitement sur Hugging Face.</span>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <div class="hf-callout__actions">
             <a
-              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF"
               data-hf-link="q4"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--dark-coral"
             >
-              Version Q4 (GGUF) ↗
+              v2 Q4 (GGUF)&nbsp;↗
             </a>
             <a
-              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1"
+              href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2"
               data-hf-link="fp16"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--secondary"
             >
-              Version 16 bits ↗
+              v2 16 bits&nbsp;↗
             </a>
+          </div>
+          <div class="hf-callout__archive">
+            <span>Vous cherchez la v1 ?</span>
+            <a href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF" data-hf-link="v1-q4" target="_blank" rel="noopener noreferrer">Cathy-AMDEC-12B-v1 Q4 ↗</a>
+            <a href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1" data-hf-link="v1-fp16" target="_blank" rel="noopener noreferrer">Cathy-AMDEC-12B-v1 16 bits ↗</a>
           </div>
         </div>
       </div>
@@ -672,9 +1043,9 @@ model = AutoModelForCausalLM.from_pretrained(
               <div>
                 <h3>Une meute ouverte et à but non lucratif</h3>
                 <p>
-                  Plus la communauté partage des cas réels (grilles AMDEC, retours d'expérience,
-                  procédures), plus les modèles Open Weight publiés gratuitement deviennent précis
-                  pour tous.
+                  Plus la communauté partage des cas réels (grilles AMDEC, fiches et bases
+                  matériaux pour USO, retours d'expérience, procédures), plus les modèles Open
+                  Weight publiés gratuitement deviennent précis pour tous.
                 </p>
               </div>
             </div>
@@ -682,8 +1053,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
           <div class="card card--mascot">
             <img
-              src="assets/boss.svg"
-              onerror="if(!this.dataset.f){this.dataset.f=1;this.src='boss.svg';}"
+              src="boss.svg"
               alt=""
               aria-hidden="true"
               class="card-mascot-boss pixel-art"
@@ -712,6 +1082,7 @@ model = AutoModelForCausalLM.from_pretrained(
                 <label for="contrib-domain" class="form-label">Domaine industriel concerné</label>
                 <select id="contrib-domain" class="form-select">
                   <option value="AMDEC (Produit / Procédé / Moyen)">AMDEC (Produit / Procédé / Moyen)</option>
+                  <option value="Choix des matériaux (USO v1)">Choix des matériaux (USO v1)</option>
                   <option value="Maintenance & Fiabilité">Maintenance &amp; Fiabilité</option>
                   <option value="Qualité & Résolution de problèmes (8D)">Qualité &amp; Résolution de problèmes (8D)</option>
                   <option value="Sécurité procédés & Production">Sécurité procédés &amp; Production</option>
@@ -724,7 +1095,7 @@ model = AutoModelForCausalLM.from_pretrained(
                 <textarea
                   id="contrib-details"
                   class="form-textarea"
-                  placeholder="Ex. Grilles AMDEC anonymisées (Excel/CSV), retour d'expérience, ou proposition d'un nouveau modèle..."
+                  placeholder="Ex. Grilles AMDEC produit/process anonymisées, bases de propriétés matériaux pour USO, ou proposition d'un nouveau modèle..."
                 ></textarea>
               </div>
 
@@ -751,14 +1122,15 @@ model = AutoModelForCausalLM.from_pretrained(
             <div class="eyebrow">JOURNAL &amp; FEUILLE DE ROUTE</div>
             <h2 class="section-title">Mises à jour &amp; autres projets</h2>
             <p class="section-lead">
-              Suivez l'évolution de <strong>Cathy-AMDEC</strong> ainsi que les autres initiatives
-              collaboratives et outils industriels ouverts à venir.
+              Suivez l'évolution de <strong>Cathy-AMDEC</strong>, la préparation d'<strong>USO v1</strong>
+              ainsi que les autres initiatives collaboratives et outils industriels ouverts à venir.
             </p>
           </div>
 
           <div class="filter-group" role="group" aria-label="Filtrer les actualités et projets">
             <button type="button" class="filter-btn is-active" data-filter="all">Tout</button>
             <button type="button" class="filter-btn" data-filter="cathy">Cathy-AMDEC</button>
+            <button type="button" class="filter-btn" data-filter="uso">USO</button>
             <button type="button" class="filter-btn" data-filter="update">Mises à jour</button>
             <button type="button" class="filter-btn" data-filter="projet">Autres projets</button>
           </div>
@@ -768,15 +1140,30 @@ model = AutoModelForCausalLM.from_pretrained(
           <article class="update-card">
             <div>
               <div class="update-card__meta">
-                <span class="status-tag status-tag--live">DISPONIBLE</span>
-                <span class="update-card__date">v1.0 • Actuel</span>
+                <span class="status-tag status-tag--new">NOUVEAU</span>
+                <span class="update-card__date">v2.0 • Déc. 2026</span>
               </div>
-              <h3>Sortie de Cathy-AMDEC-12B-v1</h3>
-              <p>Premier modèle Open Weight spécialisé dans l'analyse AMDEC et les données industrielles. Disponible gratuitement sur Hugging Face en formats 16 bits et Q4.</p>
+              <h3>Sortie de Cathy-AMDEC-12B-v2</h3>
+              <p>Nouvelle version basée sur Mistral-Nemo-12B avec un dataset +140 % plus riche : 83/100 sur les tableaux AMDEC exploitables, meilleur calcul IPR et licence Apache 2.0.</p>
             </div>
             <div class="update-card__foot">
               <span>Modèle 12B</span>
-              <a class="update-link" href="#guide">Installer le modèle →</a>
+              <a class="update-link" href="#guide">Installer la v2 →</a>
+            </div>
+          </article>
+
+          <article class="update-card">
+            <div>
+              <div class="update-card__meta">
+                <span class="status-tag status-tag--progress">EN PRÉPARATION</span>
+                <span class="update-card__date">USO v1 • Bientôt</span>
+              </div>
+              <h3>USO v1 — Choix des matériaux</h3>
+              <p>Préparation d'un nouveau modèle dédié à la sélection des matériaux à partir de bases de données actives, en prenant en compte des milliers de combinaisons et de nombreuses propriétés.</p>
+            </div>
+            <div class="update-card__foot">
+              <span>Matériaux</span>
+              <a class="update-link" href="#contribuer" data-preset-domain="Choix des matériaux (USO v1)">Contribuer →</a>
             </div>
           </article>
 
@@ -784,35 +1171,20 @@ model = AutoModelForCausalLM.from_pretrained(
             <div>
               <div class="update-card__meta">
                 <span class="status-tag status-tag--progress">EN COURS</span>
-                <span class="update-card__date">Prochaine étape</span>
+                <span class="update-card__date">Cathy v2.x</span>
               </div>
-              <h3>Enrichissement AMDEC v1.1 — Appel à données</h3>
-              <p>Collecte collaborative de grilles AMDEC procédé, produit et moyen. Vos bases restent strictement privées et servent uniquement à affiner la prochaine version.</p>
+              <h3>Renforcer l'AMDEC Produit neuf / Process</h3>
+              <p>Suite au benchmark v2, nous collectons des grilles AMDEC produit neuf et process pour faire progresser ce volet. Vos bases restent strictement privées.</p>
             </div>
             <div class="update-card__foot">
-              <span>Communauté</span>
-              <a class="update-link" href="#contribuer">Contribuer →</a>
-            </div>
-          </article>
-
-          <article class="update-card">
-            <div>
-              <div class="update-card__meta">
-                <span class="status-tag status-tag--soon">À VENIR</span>
-                <span class="update-card__date">Feuille de route</span>
-              </div>
-              <h3>Cathy-Qualité &amp; Résolution 8D</h3>
-              <p>Futur modèle dédié aux rapports 8D, analyses causes racines (5 Pourquoi, Ishikawa) et retours d'expérience qualité en usine.</p>
-            </div>
-            <div class="update-card__foot">
-              <span>Autre projet</span>
-              <a class="update-link" href="#contribuer">Proposer un besoin →</a>
+              <span>Appel à données</span>
+              <a class="update-link" href="#contribuer">Participer →</a>
             </div>
           </article>
         </div>
 
         <div class="updates-more-wrap" id="updates-more-wrap">
-          <button type="button" class="updates-more-btn" aria-expanded="false">Voir plus (+3)</button>
+          <button type="button" class="updates-more-btn" aria-expanded="false">Voir plus (+4)</button>
         </div>
       </div>
     </section>
@@ -829,6 +1201,7 @@ model = AutoModelForCausalLM.from_pretrained(
         </div>
 
         <div class="faq-list">
+          <!-- Question 1 (ouverte par défaut) : Open Weight vs Open Source -->
           <div class="faq-item is-open">
             <button
               type="button"
@@ -845,10 +1218,11 @@ model = AutoModelForCausalLM.from_pretrained(
               </p>
               <p>
                 <strong>Open Weight (notre choix) :</strong> les <em>poids</em> du modèle entraîné
-                sont publiés librement sur Hugging Face. Tout le monde peut télécharger, tester et
-                héberger le modèle gratuitement chez soi. En revanche, <strong>les données
-                d'entraînement ne sont ni publiques ni divulguées</strong>. Cela garantit la
-                confidentialité des bases industrielles confiées par la communauté.
+                sont publiés librement sur Hugging Face (sous licence permissive <strong>Apache 2.0</strong>).
+                Tout le monde peut télécharger, tester et héberger le modèle gratuitement chez soi.
+                En revanche, <strong>les données d'entraînement ne sont ni publiques ni
+                divulguées</strong>. Cela garantit la confidentialité des bases industrielles
+                confiées par la communauté.
               </p>
               <p>
                 <strong>Open Source (au sens strict en IA) :</strong> en plus des poids du modèle,
@@ -862,34 +1236,55 @@ model = AutoModelForCausalLM.from_pretrained(
                   <thead>
                     <tr>
                       <th>Critère</th>
-                      <th class="is-highlight">Open Weight (Cathy AI)</th>
+                      <th class="is-highlight">Open Weight (Upsie AI)</th>
                       <th>Open Source complet</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td>Poids du modèle téléchargeables gratuitement</td>
-                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Oui (Hugging Face)</td>
+                      <td class="col-ow" data-label="Open Weight (Upsie AI)">Oui (Apache 2.0 / HF)</td>
                       <td data-label="Open Source complet">Oui</td>
                     </tr>
                     <tr>
                       <td>Utilisation &amp; hébergement 100 % local</td>
-                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Oui, libre et privé</td>
+                      <td class="col-ow" data-label="Open Weight (Upsie AI)">Oui, libre et privé</td>
                       <td data-label="Open Source complet">Oui</td>
                     </tr>
                     <tr>
                       <td>Données d'entraînement rendues publiques</td>
-                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Non — restent privées</td>
+                      <td class="col-ow" data-label="Open Weight (Upsie AI)">Non — restent privées</td>
                       <td data-label="Open Source complet">Oui, publiées</td>
                     </tr>
                     <tr>
                       <td>Protection des contributeurs industriels</td>
-                      <td class="col-ow" data-label="Open Weight (Cathy AI)">Maximale</td>
+                      <td class="col-ow" data-label="Open Weight (Upsie AI)">Maximale</td>
                       <td data-label="Open Source complet">Limitée</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Quoi de neuf dans Cathy-AMDEC-12B-v2 et qu'est-ce que USO ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-content">
+              <p>
+                <strong>Cathy-AMDEC-12B-v2</strong> (basée sur Mistral-Nemo-12B, licence Apache 2.0)
+                a été entraînée sur un dataset <strong>+140 %</strong> plus large que la v1. Elle
+                génère des tableaux AMDEC complets exploitables (83/100 sur notre benchmark interne
+                contre 0 pour la v1) et progresse fortement sur le suivi de grille avec calcul IPR
+                (55/100) et l'AMDEC Exploitation / Moyen (70/100).
+              </p>
+              <p>
+                <strong>USO v1</strong> est notre prochain modèle, actuellement en préparation : il
+                sera dédié au <strong>choix des matériaux</strong> à partir de bases de données
+                actives, en prenant en compte des milliers de combinaisons et de nombreuses propriétés.
+              </p>
             </div>
           </div>
 
@@ -902,8 +1297,9 @@ model = AutoModelForCausalLM.from_pretrained(
               <p>
                 <strong>Non, jamais.</strong> Vous téléchargez le modèle et vous le faites tourner
                 directement sur votre ordinateur ou votre serveur interne. Aucune télémétrie, aucun
-                compte requis, aucune donnée envoyée vers nos serveurs. Vos conversations restent
-                entièrement chez vous, même hors connexion.
+                compte requis, aucune donnée envoyée vers nos serveurs. Sur ce site, les compteurs
+                de téléchargements sont simplement lus depuis l'API publique de Hugging Face, sans
+                cookie ni suivi.
               </p>
             </div>
           </div>
@@ -960,8 +1356,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
   <footer class="footer">
     <img
-      src="assets/chill.svg"
-      onerror="if(!this.dataset.f){this.dataset.f=1;this.src='chill.svg';}"
+      src="chill.svg"
       alt=""
       aria-hidden="true"
       class="footer-mascot pixel-art"
@@ -975,8 +1370,8 @@ model = AutoModelForCausalLM.from_pretrained(
           <div class="footer__brand">
             <div class="footer__logo-box">
               <img
-                src="assets/logo-tight.png"
-                alt="Logo pixel chien Cathy AI"
+                src="logo-tight.png"
+                alt="Logo pixel chien Upsie AI"
                 class="pixel-art"
                 data-logo-fallback
                 width="32"
@@ -994,7 +1389,9 @@ model = AutoModelForCausalLM.from_pretrained(
         <div class="footer__col">
           <h3>NAVIGATION</h3>
           <ul class="footer__list">
-            <li><a href="#modele">Cathy-AMDEC-12B-v1</a></li>
+            <li><a href="#modele">Cathy-AMDEC-12B-v2</a></li>
+            <li><a href="#benchmark">Benchmark v2</a></li>
+            <li><a href="#modeles-a-venir">USO v1 &amp; modèles à venir</a></li>
             <li><a href="#guide">Guide Hugging Face</a></li>
             <li><a href="#contribuer">Contribuer des données</a></li>
             <li><a href="#actualites">Projets &amp; Mises à jour</a></li>
@@ -1007,26 +1404,45 @@ model = AutoModelForCausalLM.from_pretrained(
           <ul class="footer__list">
             <li>
               <a
-                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2-Q4_K_M-GGUF"
                 data-hf-link="q4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Cathy Q4 (GGUF) sur Hugging Face ↗
+                Cathy v2 Q4 (GGUF) sur Hugging Face ↗
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v2"
+                data-hf-link="fp16"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cathy v2 16 bits sur Hugging Face ↗
               </a>
             </li>
             <li>
               <a
                 href="https://huggingface.co/Jeandl/Cathy-AMDEC-12B-v1-Q4_K_M-GGUF"
-                data-hf-link="fp16"
+                data-hf-link="v1-q4"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Cathy 16 bits sur Hugging Face ↗
+                Cathy v1 (archive) sur Hugging Face ↗
               </a>
             </li>
-            <li><a href="#guide">Installer avec LM Studio</a></li>
-            <li><a href="#guide">Installer avec Ollama</a></li>
+            <li>
+              <a
+                href="https://huggingface.co/Jeandl"
+                data-hf-link="profile"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Profil Hugging Face (Jeandl) ↗
+              </a>
+            </li>
+            <li><a href="#guide">Installer avec LM Studio / Ollama</a></li>
             <li><a href="#contribuer">Proposer un domaine</a></li>
           </ul>
         </div>
