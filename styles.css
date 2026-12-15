@@ -1,15 +1,62 @@
 @font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: fallback;
+  src: url('fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: fallback;
+  src: url('fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url('fonts/silkscreen-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url('fonts/silkscreen-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
   font-family: 'Space Grotesk Fallback';
-  src: local('Arial');
-  size-adjust: 100%;
-  ascent-override: 97.4%;
-  descent-override: 28.6%;
+  src: local('Arial'), local('Roboto'), local('Liberation Sans');
+  font-weight: 400 500;
+  size-adjust: 106.75%;
+  ascent-override: 91.2%;
+  descent-override: 26.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial Bold'), local('Roboto Bold'), local('Liberation Sans Bold'), local('Arial'), local('Roboto');
+  font-weight: 600 700;
+  size-adjust: 101%;
+  ascent-override: 96.4%;
+  descent-override: 28.3%;
   line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'JetBrains Mono Fallback';
-  src: local('Courier New');
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono'), local('Roboto Mono');
   size-adjust: 100%;
   ascent-override: 102%;
   descent-override: 30%;
@@ -18,16 +65,17 @@
 
 @font-face {
   font-family: 'Silkscreen Fallback';
-  src: local('Courier New');
-  size-adjust: 112%;
-  ascent-override: 96%;
-  descent-override: 24%;
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono');
+  size-adjust: 112.5%;
+  ascent-override: 85.3%;
+  descent-override: 21.3%;
   line-gap-override: 0%;
 }
 
 :root {
   --coral: #F28482;
   --coral-hover: #E86F6D;
+  --coral-text: #C24240;
   --coral-soft: #FFF2F2;
   --coral-tint: #FCE0DF;
   --mint: #38C976;
@@ -132,8 +180,12 @@ button {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--coral-text);
   margin-bottom: 14px;
+}
+
+.section--dark .eyebrow {
+  color: var(--coral);
 }
 
 .eyebrow--ink {
@@ -1352,7 +1404,7 @@ button {
 }
 
 .update-link:hover {
-  color: var(--coral-hover);
+  color: var(--coral-text);
 }
 
 .updates-more-wrap {
@@ -2149,7 +2201,7 @@ button {
 }
 
 .hero-card__stats-sep {
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 .hero-card__stats-link {
@@ -2254,7 +2306,7 @@ button {
 }
 
 .hf-stats__bar a:hover {
-  color: var(--coral-hover);
+  color: var(--coral-text);
 }
 
 .model-archive {
@@ -2285,7 +2337,7 @@ button {
 }
 
 .model-archive__links a:hover {
-  color: var(--coral-hover);
+  color: var(--coral-text);
 }
 
 .benchmark-section {
